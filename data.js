@@ -1089,7 +1089,8 @@ const CHAPTERS = [
         "num": 53,
         "question": "Tích tụ tư bản là quá trình gia tăng quy mô tư bản cá biệt bằng cách sáp nhập tư bản.",
         "answer": false,
-        "explanation": "Vì tích tụ tư bản là quá trình tăng quy mô tư bản cá biệt bằng cách tư bản hóa một bộ phận giá trị thặng dư."
+        "explanation": "Vì tích tụ tư bản là quá trình tăng quy mô tư bản cá biệt bằng cách tư bản hóa một bộ phận giá trị thặng dư.",
+        "showTbTable": true
       },
       {
         "id": "c3_q54",
@@ -1097,7 +1098,8 @@ const CHAPTERS = [
         "num": 54,
         "question": "Tập trung tư bản là dùng tư bản để mở rộng quy mô tư bản.",
         "answer": false,
-        "explanation": "Vì tập trung tư bản là sự gia tăng quy mô tư bản cá biệt bằng cách hợp nhất, sáp nhập các tư bản sẵn có."
+        "explanation": "Vì tập trung tư bản là sự gia tăng quy mô tư bản cá biệt bằng cách hợp nhất, sáp nhập các tư bản sẵn có.",
+        "showTbTable": true
       },
       {
         "id": "c3_q55",
@@ -1105,7 +1107,8 @@ const CHAPTERS = [
         "num": 55,
         "question": "Tích tụ tư bản và tập trung tư bản đều làm cho quy mô tư bản cá biệt tăng lên, do đó quy mô tư bản xã hội cũng tăng.",
         "answer": false,
-        "explanation": "Vì chỉ có tích tụ tư bản làm tăng quy mô tư bản xã hội."
+        "explanation": "Vì chỉ có tích tụ tư bản làm tăng quy mô tư bản xã hội.",
+        "showTbTable": true
       },
       {
         "id": "c3_q56",
@@ -1113,7 +1116,8 @@ const CHAPTERS = [
         "num": 56,
         "question": "Tích tụ tư bản là dùng tư bản để mở rộng quy mô tư bản.",
         "answer": false,
-        "explanation": "Vì tích tụ tư bản là dùng giá trị thặng dư để mở rộng quy mô tư bản."
+        "explanation": "Vì tích tụ tư bản là dùng giá trị thặng dư để mở rộng quy mô tư bản.",
+        "showTbTable": true
       },
       {
         "id": "c3_q57",
@@ -1121,7 +1125,8 @@ const CHAPTERS = [
         "num": 57,
         "question": "Tích tụ tư bản và tập trung tư bản đều dựa trên cơ sở giá trị thặng dư.",
         "answer": false,
-        "explanation": "Vì chỉ có tích tụ tư bản dựa trên cơ sở giá trị thặng dư."
+        "explanation": "Vì chỉ có tích tụ tư bản dựa trên cơ sở giá trị thặng dư.",
+        "showTbTable": true
       },
       {
         "id": "c3_q58",
@@ -1651,7 +1656,8 @@ const MOCK_EXAMS = [
         "num": 2,
         "question": "Tập trung tư bản vừa làm tăng quy mô tư bản cá biệt vừa làm tăng quy mô tư bản xã hội.",
         "answer": false,
-        "explanation": "Tập trung tư bản là sự hợp nhất các tư bản sẵn có nên chỉ làm tăng quy mô tư bản cá biệt, còn quy mô tư bản xã hội không đổi. Chỉ có tích tụ tư bản mới làm tăng cả quy mô tư bản cá biệt và tư bản xã hội."
+        "explanation": "Tập trung tư bản là sự hợp nhất các tư bản sẵn có nên chỉ làm tăng quy mô tư bản cá biệt, còn quy mô tư bản xã hội không đổi. Chỉ có tích tụ tư bản mới làm tăng cả quy mô tư bản cá biệt và tư bản xã hội.",
+        "showTbTable": true
       },
       {
         "id": "e2_q3",
@@ -1848,7 +1854,8 @@ const MOCK_EXAMS = [
         "num": 5,
         "question": "Tích tụ và tập trung tư bản đều làm tăng quy mô tư bản cá biệt và tư bản xã hội.",
         "answer": false,
-        "explanation": "Cả hai đều làm tăng quy mô tư bản cá biệt, nhưng chỉ có tích tụ tư bản mới làm tăng quy mô tư bản xã hội; tập trung tư bản không làm tăng quy mô tư bản xã hội."
+        "explanation": "Cả hai đều làm tăng quy mô tư bản cá biệt, nhưng chỉ có tích tụ tư bản mới làm tăng quy mô tư bản xã hội; tập trung tư bản không làm tăng quy mô tư bản xã hội.",
+        "showTbTable": true
       },
       {
         "id": "e5_q6",

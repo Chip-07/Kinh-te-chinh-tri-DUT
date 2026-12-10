@@ -42,6 +42,43 @@
     </div>
   `;
 
+  const TB_ACCUMULATION_TABLE_HTML = `
+    <div class="exp-table-wrap">
+      <div class="exp-table-title">📊 So sánh Tích tụ tư bản và Tập trung tư bản</div>
+      <table class="exp-table exp-table-2col">
+        <thead>
+          <tr>
+            <th>Tích tụ TB</th>
+            <th>Tập trung TB</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="badge-up">↑ Quy mô TB cá biệt</span>
+              <div class="exp-table-sub">↳ TB hóa <strong>m</strong> <small>(giá trị thặng dư)</small></div>
+            </td>
+            <td>
+              <span class="badge-up">↑ Quy mô TB cá biệt</span>
+              <div class="exp-table-sub">↳ Sáp nhập các <strong>TBCB</strong> có sẵn</div>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="badge-up">↑ Quy mô TBXH</span></td>
+            <td><span class="badge-same">Quy mô TBXH không đổi</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  function getExplanationTablesHtml(q) {
+    let html = '';
+    if (q.showGTable) html += G_FACTORS_TABLE_HTML;
+    if (q.showTbTable) html += TB_ACCUMULATION_TABLE_HTML;
+    return html;
+  }
+
   // State
   let progressMap = loadJSON(STORAGE_PROGRESS_KEY, {}); // { [qId]: { chosen: boolean, correct: boolean } }
   let examBestScores = loadJSON(STORAGE_EXAM_KEY, {});  // { [examId]: { bestCorrect: number, total: number } }
@@ -301,15 +338,14 @@
         ? `✅ Chính xác! Đáp án là ${answerLabel}.`
         : `❌ Chưa chính xác! Đáp án đúng là ${answerLabel}.`;
       expText.textContent = q.explanation;
-      const oldTable = expBox.querySelector('.exp-table-wrap');
-      if (oldTable) oldTable.remove();
-      if (q.showGTable) {
-        expBox.insertAdjacentHTML('beforeend', G_FACTORS_TABLE_HTML);
+      expBox.querySelectorAll('.exp-table-wrap').forEach((el) => el.remove());
+      const tablesHtml = getExplanationTablesHtml(q);
+      if (tablesHtml) {
+        expBox.insertAdjacentHTML('beforeend', tablesHtml);
       }
     } else {
       expBox.classList.add('hidden');
-      const oldTable = expBox.querySelector('.exp-table-wrap');
-      if (oldTable) oldTable.remove();
+      expBox.querySelectorAll('.exp-table-wrap').forEach((el) => el.remove());
     }
 
     // Navigation buttons
@@ -578,7 +614,7 @@
         </div>
         <div class="review-exp">
           <strong>Giải thích:</strong> ${q.explanation}
-          ${q.showGTable ? G_FACTORS_TABLE_HTML : ''}
+          ${getExplanationTablesHtml(q)}
         </div>
       `;
       reviewList.appendChild(card);
