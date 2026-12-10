@@ -99,11 +99,45 @@
     </div>
   `;
 
+  const MONOPOLY_TABLE_HTML = `
+    <div class="exp-table-wrap">
+      <div class="exp-table-title">📊 Các hình thức tổ chức độc quyền</div>
+      <table class="exp-table">
+        <thead>
+          <tr>
+            <th>Đặc điểm</th>
+            <th>Cartel<br><small>(Các-ten)</small></th>
+            <th>Syndicate<br><small>(Xanh-đi-ca)</small></th>
+            <th>Trust<br><small>(Tờ-rớt)</small></th>
+            <th>Consortium<br><small>(Công-xooc-xi-om)</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Các xí nghiệp tham gia</strong></td>
+            <td>Độc lập / Tự do về sản xuất và lưu thông</td>
+            <td>Độc lập về SX nhưng <strong>Mất độc lập về LT</strong></td>
+            <td>Mất độc lập về SX và LT</td>
+            <td>Tập hợp nhiều Trust<br>Mất độc lập về SX và LT</td>
+          </tr>
+          <tr>
+            <td><strong>Tổ chức Độc quyền</strong></td>
+            <td>Mức độ ĐQ không cao về SX và LT</td>
+            <td>Độc quyền LT</td>
+            <td>Độc quyền về SX và LT</td>
+            <td>Độc quyền về SX và LT</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+
   function getExplanationTablesHtml(q) {
     let html = '';
     if (q.showGTable) html += G_FACTORS_TABLE_HTML;
     if (q.showTbTable) html += TB_ACCUMULATION_TABLE_HTML;
     if (q.showLawTable) html += LAW_POLICY_TABLE_HTML;
+    if (q.showMonopolyTable) html += MONOPOLY_TABLE_HTML;
     return html;
   }
 

@@ -1284,7 +1284,8 @@ const CHAPTERS = [
         "num": 5,
         "question": "Xanh - đi - ca là dạng tổ chức độc quyền mà chỉ kiểm soát giá bán hàng mà thôi.",
         "answer": false,
-        "explanation": "Vì Xanh- đi- ca kiểm soát toàn bộ khâu lưu thông."
+        "explanation": "Vì Xanh- đi- ca kiểm soát toàn bộ khâu lưu thông.",
+        "showMonopolyTable": true
       },
       {
         "id": "c4_q6",
@@ -1292,7 +1293,8 @@ const CHAPTERS = [
         "num": 6,
         "question": "Xanh - đi - ca và Tờ - rớt giống nhau ở chỗ các thành viên trong tổ chức được tự quyết sản xuất.",
         "answer": false,
-        "explanation": "Vì chỉ có Xanh- đi- ca các thành viên trong tổ chức được tự quyết sản xuất."
+        "explanation": "Vì chỉ có Xanh- đi- ca các thành viên trong tổ chức được tự quyết sản xuất.",
+        "showMonopolyTable": true
       },
       {
         "id": "c4_q7",
@@ -1300,7 +1302,8 @@ const CHAPTERS = [
         "num": 7,
         "question": "Các - ten và Xanh - đi - ca giống nhau ở chỗ đều độc quyền lưu thông.",
         "answer": true,
-        "explanation": "Vì cả hai hình thức này các thành viên đều độc lập về sản xuất và chỉ tập trung liên minh, kiểm soát ở khâu lưu thông."
+        "explanation": "Vì cả hai hình thức này các thành viên đều độc lập về sản xuất và chỉ tập trung liên minh, kiểm soát ở khâu lưu thông.",
+        "showMonopolyTable": true
       },
       {
         "id": "c4_q8",
@@ -1308,7 +1311,8 @@ const CHAPTERS = [
         "num": 8,
         "question": "Tất cả các tổ chức độc quyền giống nhau ở chỗ đều kiểm soát sản xuất.",
         "answer": false,
-        "explanation": "Vì các tổ chức như Các- ten, Xanh- đi- ca chỉ liên minh kiểm soát khâu lưu thông chứ không kiểm soát sản xuất."
+        "explanation": "Vì các tổ chức như Các- ten, Xanh- đi- ca chỉ liên minh kiểm soát khâu lưu thông chứ không kiểm soát sản xuất.",
+        "showMonopolyTable": true
       },
       {
         "id": "c4_q9",
@@ -1316,7 +1320,8 @@ const CHAPTERS = [
         "num": 9,
         "question": "Tất cả các tổ chức độc quyền giống nhau ở chỗ đều kiểm soát lưu thông.",
         "answer": true,
-        "explanation": "Vì mục đích của độc quyền là thống trị thị trường để thu lợi nhuận nên mọi hình thức tổ chức độc quyền đều kiểm soát khâu lưu thông."
+        "explanation": "Vì mục đích của độc quyền là thống trị thị trường để thu lợi nhuận nên mọi hình thức tổ chức độc quyền đều kiểm soát khâu lưu thông.",
+        "showMonopolyTable": true
       },
       {
         "id": "c4_q10",
@@ -1324,7 +1329,8 @@ const CHAPTERS = [
         "num": 10,
         "question": "Tất cả các tổ chức độc quyền giống nhau ở chỗ đều kiểm soát một hay một số lĩnh vực nào đó.",
         "answer": true,
-        "explanation": "Vì bản chất của độc quyền là sự liên minh giữa các doanh nghiệp lớn nhằm kiểm soát một hay một số lĩnh vực nào đó."
+        "explanation": "Vì bản chất của độc quyền là sự liên minh giữa các doanh nghiệp lớn nhằm kiểm soát một hay một số lĩnh vực nào đó.",
+        "showMonopolyTable": true
       },
       {
         "id": "c4_q11",
@@ -1817,7 +1823,8 @@ const MOCK_EXAMS = [
         "num": 7,
         "question": "Trong chủ nghĩa tư bản độc quyền, các xí nghiệp khi tham gia tổ chức độc quyền Cartel và Trust có điểm giống nhau là đều độc lập về lưu thông hàng hóa.",
         "answer": false,
-        "explanation": "Cả Cartel và Trust đều không độc lập về lưu thông hàng hóa (khâu lưu thông đều do tổ chức độc quyền chi phối; ở Cartel các thành viên độc lập về sản xuất, còn ở Trust mất cả độc lập sản xuất và lưu thông)."
+        "explanation": "Cả Cartel và Trust đều không độc lập về lưu thông hàng hóa (khâu lưu thông đều do tổ chức độc quyền chi phối; ở Cartel các thành viên độc lập về sản xuất, còn ở Trust mất cả độc lập sản xuất và lưu thông).",
+        "showMonopolyTable": true
       }
     ]
   },
