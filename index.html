@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập KTCT Mác - Lênin | ĐH Bách khoa Đà Nẵng (DUT)</title>
+  <meta name="description" content="Web ôn tập 190 câu trắc nghiệm Đúng/Sai môn Kinh tế chính trị Mác - Lênin (cô Nguyễn Thị Kiều Trinh) và 6 đề thi thử cuối kỳ trường ĐH Bách khoa - ĐH Đà Nẵng (DUT)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-badge">DUT</div>
+        <div class="brand-text">
+          <h1>Kinh tế chính trị Mác - Lênin</h1>
+          <p>190 câu Đúng/Sai (Cô Nguyễn Thị Kiều Trinh) &amp; 6 Đề thi thử</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Chế độ chính">
+        <button class="nav-btn active" data-mode="practice" id="navPractice">
+          <span class="nav-icon">📚</span>
+          <span>Ôn tập (190 câu)</span>
+        </button>
+        <button class="nav-btn" data-mode="exam" id="navExam">
+          <span class="nav-icon">📝</span>
+          <span>Thi thử (6 Đề DUT)</span>
+        </button>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện Sáng / Tối">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== PRACTICE HOME ==================== -->
+    <section id="practiceHomeView" class="view">
+      <div class="hero-card">
+        <div class="hero-info">
+          <span class="pill pill-blue">ĐH Bách khoa - ĐH Đà Nẵng (DUT)</span>
+          <h2>Ngân hàng 190 câu trắc nghiệm Đúng / Sai</h2>
+          <p>
+            Ôn tập theo từng chương hoặc ôn tổng hợp toàn bộ 190 câu bài tập của cô
+            <strong>Nguyễn Thị Kiều Trinh</strong>. Chọn Đúng hoặc Sai để xem giải thích chi tiết ngay lập tức.
+          </p>
+        </div>
+        <div class="stats-grid" id="overallStats">
+          <div class="stat-box">
+            <span class="stat-value" id="statDone">0/190</span>
+            <span class="stat-label">Đã làm</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value text-success" id="statCorrect">0</span>
+            <span class="stat-label">Trả lời đúng</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value text-primary" id="statAccuracy">0%</span>
+            <span class="stat-label">Tỷ lệ đúng</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <div class="action-card action-primary">
+          <div class="action-body">
+            <h3>🎯 Ôn tổng hợp 190 câu</h3>
+            <p>Làm toàn bộ 190 câu từ Chương 1 đến Chương 6. Có thể bật xáo trộn thứ tự.</p>
+          </div>
+          <div class="action-btns">
+            <button class="btn btn-primary" id="startAllOrdered">Theo thứ tự</button>
+            <button class="btn btn-outline-light" id="startAllShuffled">Xáo trộn ngẫu nhiên</button>
+          </div>
+        </div>
+
+        <div class="action-card action-warning">
+          <div class="action-body">
+            <h3>🔁 Ôn lại câu làm sai</h3>
+            <p id="wrongCountDesc">Tập trung vào những câu bạn đã trả lời sai trước đó.</p>
+          </div>
+          <div class="action-btns">
+            <button class="btn btn-warning" id="startWrongBtn" disabled>Ôn lại (0 câu)</button>
+            <button class="btn btn-ghost-danger" id="resetProgressBtn" title="Xóa toàn bộ tiến độ đã lưu">Xóa tiến độ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3>Ôn tập theo từng chương</h3>
+        <span class="section-sub">Chọn một chương bên dưới để bắt đầu</span>
+      </div>
+
+      <div class="chapters-grid" id="chaptersGrid"></div>
+    </section>
+
+    <!-- ==================== PRACTICE QUIZ VIEW ==================== -->
+    <section id="practiceQuizView" class="view hidden">
+      <div class="quiz-topbar">
+        <button class="btn btn-ghost" id="practiceBackBtn">← Quay lại</button>
+        <div class="quiz-title-wrap">
+          <h2 id="practiceTitle">Chương 1</h2>
+          <span class="quiz-counter" id="practiceCounter">Câu 1 / 10</span>
+        </div>
+        <div class="quiz-tools">
+          <button class="btn btn-sm btn-outline" id="practiceShuffleBtn" title="Xáo trộn lại danh sách câu hỏi">🔀 Xáo trộn</button>
+          <button class="btn btn-sm btn-outline" id="practiceResetSetBtn" title="Làm lại từ đầu bộ câu hỏi này">↺ Làm lại</button>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="practiceProgressBar" style="width: 0%"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="quiz-main">
+          <div class="question-card">
+            <div class="question-meta">
+              <span class="pill pill-blue" id="qChapterBadge">Chương 1 · Câu 1</span>
+              <span class="keyboard-hint">Phím tắt: <b>1/D</b> Đúng · <b>2/S</b> Sai · <b>←/→</b> Chuyển câu</span>
+            </div>
+
+            <div class="question-text" id="practiceQuestionText">
+              Nội dung câu hỏi...
+            </div>
+
+            <div class="tf-options" id="practiceOptions">
+              <button class="tf-btn" data-val="true" id="btnTrue">
+                <span class="tf-key">1</span>
+                <span class="tf-label">ĐÚNG</span>
+              </button>
+              <button class="tf-btn" data-val="false" id="btnFalse">
+                <span class="tf-key">2</span>
+                <span class="tf-label">SAI</span>
+              </button>
+            </div>
+
+            <div class="explanation-box hidden" id="practiceExplanation">
+              <div class="explanation-header" id="explanationStatus">
+                <!-- Đúng / Sai -->
+              </div>
+              <div class="explanation-body">
+                <strong>Giải thích:</strong>
+                <span id="explanationText"></span>
+              </div>
+            </div>
+
+            <div class="question-nav">
+              <button class="btn btn-outline" id="practicePrevBtn">← Câu trước</button>
+              <button class="btn btn-primary" id="practiceNextBtn">Câu tiếp theo →</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="quiz-sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-header">
+              <h4>Danh sách câu hỏi</h4>
+              <span id="sidebarStats" class="sidebar-stats">0/0</span>
+            </div>
+            <div class="legend">
+              <span><i class="dot dot-correct"></i> Đúng</span>
+              <span><i class="dot dot-wrong"></i> Sai</span>
+              <span><i class="dot dot-idle"></i> Chưa làm</span>
+            </div>
+            <div class="question-grid" id="practiceQuestionGrid"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== EXAM HOME ==================== -->
+    <section id="examHomeView" class="view hidden">
+      <div class="hero-card">
+        <div class="hero-info">
+          <span class="pill pill-blue">Đề thi thật các năm · DUT</span>
+          <h2>Thi thử cuối kỳ Kinh tế chính trị Mác - Lênin</h2>
+          <p>
+            Bao gồm <strong>6 đề thi mẫu các năm</strong> tại Trường ĐH Bách khoa - ĐH Đà Nẵng (mỗi đề gồm 7 câu trắc nghiệm Đúng/Sai).
+            Khi nộp bài sẽ chấm điểm và hiển thị giải thích chi tiết cho toàn bộ các câu.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-value">6</span>
+            <span class="stat-label">Đề thi mẫu</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">7 câu</span>
+            <span class="stat-label">Mỗi đề</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">15 phút</span>
+            <span class="stat-label">Thời gian</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3>6 Đề thi mẫu cuối kỳ tại DUT</h3>
+        <span class="section-sub">Chọn một đề để bắt đầu làm bài thi thử</span>
+      </div>
+
+      <div class="exams-grid" id="examsGrid"></div>
+
+      <div class="random-exam-banner">
+        <div>
+          <h4>🎲 Muốn luyện thêm với áp lực thời gian?</h4>
+          <p>Tạo nhanh một đề thi thử ngẫu nhiên 14 câu (15 phút) rút từ ngân hàng 190 câu của cô.</p>
+        </div>
+        <button class="btn btn-primary" id="startRandomExamBtn">Thi thử ngẫu nhiên (14 câu)</button>
+      </div>
+    </section>
+
+    <!-- ==================== EXAM TAKING VIEW ==================== -->
+    <section id="examQuizView" class="view hidden">
+      <div class="quiz-topbar">
+        <button class="btn btn-ghost" id="examBackBtn">← Thoát thi</button>
+        <div class="quiz-title-wrap">
+          <h2 id="examTitle">Đề kỳ hè 2025-2026 - Đề 01</h2>
+          <span class="quiz-counter" id="examCounter">Câu 1 / 7</span>
+        </div>
+        <div class="exam-timer-wrap">
+          <span class="timer-badge" id="examTimer">⏱ 15:00</span>
+          <button class="btn btn-primary btn-sm" id="examSubmitBtn">Nộp bài</button>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="quiz-main">
+          <div class="question-card">
+            <div class="question-meta">
+              <span class="pill pill-blue" id="examQBadge">Câu 1</span>
+              <button class="btn btn-sm btn-outline" id="examFlagBtn">🚩 Đánh dấu phân vân</button>
+            </div>
+
+            <div class="question-text" id="examQuestionText">
+              Nội dung câu hỏi thi thử...
+            </div>
+
+            <div class="tf-options">
+              <button class="tf-btn" data-val="true" id="examBtnTrue">
+                <span class="tf-key">1</span>
+                <span class="tf-label">ĐÚNG</span>
+              </button>
+              <button class="tf-btn" data-val="false" id="examBtnFalse">
+                <span class="tf-key">2</span>
+                <span class="tf-label">SAI</span>
+              </button>
+            </div>
+
+            <div class="question-nav">
+              <button class="btn btn-outline" id="examPrevBtn">← Câu trước</button>
+              <button class="btn btn-primary" id="examNextBtn">Câu tiếp theo →</button>
+            </div>
+          </div>
+
+          <div class="calc-note hidden" id="examCalcNote">
+            <details>
+              <summary>📐 Xem thêm Câu tính toán tham khảo trong đề gốc</summary>
+              <p id="examCalcNoteText"></p>
+            </details>
+          </div>
+        </div>
+
+        <aside class="quiz-sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-header">
+              <h4>Phiếu trả lời</h4>
+              <span id="examAnsweredCount" class="sidebar-stats">0/7</span>
+            </div>
+            <div class="legend">
+              <span><i class="dot dot-answered"></i> Đã chọn</span>
+              <span><i class="dot dot-flagged"></i> Phân vân</span>
+              <span><i class="dot dot-idle"></i> Chưa chọn</span>
+            </div>
+            <div class="question-grid" id="examQuestionGrid"></div>
+            <button class="btn btn-primary btn-block" id="examSubmitSidebarBtn" style="margin-top: 14px;">Nộp bài &amp; Xem đáp án</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== EXAM RESULT VIEW ==================== -->
+    <section id="examResultView" class="view hidden">
+      <div class="result-summary-card">
+        <div class="result-score-circle">
+          <span class="score-big" id="resultScore10">0.0</span>
+          <span class="score-sub">Thang điểm 10</span>
+        </div>
+        <div class="result-details">
+          <span class="pill pill-blue" id="resultExamName">Đề thi</span>
+          <h2 id="resultHeadline">Kết quả bài thi thử</h2>
+          <div class="result-metrics">
+            <span>✅ Đúng: <strong id="resultCorrectCount">0/7</strong></span>
+            <span>❌ Sai: <strong id="resultWrongCount">0</strong></span>
+            <span>⏱ Thời gian: <strong id="resultTimeUsed">00:00</strong></span>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="retryExamBtn">↺ Làm lại đề này</button>
+            <button class="btn btn-outline" id="backToExamListBtn">← Chọn đề khác</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-note hidden" id="resultCalcNote">
+        <details>
+          <summary>📐 Câu tính toán tham khảo trong đề gốc</summary>
+          <p id="resultCalcNoteText"></p>
+        </details>
+      </div>
+
+      <div class="section-header">
+        <h3>Chi tiết đáp án &amp; Giải thích</h3>
+        <span class="section-sub">Xem lại giải thích cho tất cả các câu trong đề</span>
+      </div>
+
+      <div class="review-list" id="examReviewList"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>
+        Tài liệu ôn tập môn <strong>Kinh tế chính trị Mác - Lênin</strong> · Trường ĐH Bách khoa - ĐH Đà Nẵng (DUT) · Bài tập cô <strong>Nguyễn Thị Kiều Trinh</strong>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
