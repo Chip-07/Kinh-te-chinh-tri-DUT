@@ -64,6 +64,10 @@
             <span class="stat-label">Trả lời đúng</span>
           </div>
           <div class="stat-box">
+            <span class="stat-value text-danger" id="statWrong">0</span>
+            <span class="stat-label">Trả lời sai</span>
+          </div>
+          <div class="stat-box">
             <span class="stat-value text-primary" id="statAccuracy">0%</span>
             <span class="stat-label">Tỷ lệ đúng</span>
           </div>
@@ -108,7 +112,10 @@
         <button class="btn btn-ghost" id="practiceBackBtn">← Quay lại</button>
         <div class="quiz-title-wrap">
           <h2 id="practiceTitle">Chương 1</h2>
-          <span class="quiz-counter" id="practiceCounter">Câu 1 / 10</span>
+          <div class="quiz-counter-row">
+            <span class="quiz-counter" id="practiceCounter">Câu 1 / 10</span>
+            <span class="quiz-score-summary" id="practiceScoreSummary">✅ Đúng: 0 · ❌ Sai: 0</span>
+          </div>
         </div>
         <div class="quiz-tools">
           <button class="btn btn-sm btn-outline" id="practiceShuffleBtn" title="Xáo trộn lại danh sách câu hỏi">🔀 Xáo trộn</button>
@@ -333,7 +340,7 @@
           <span class="pill pill-blue">Phần tự luận tính toán · DUT</span>
           <h2>Tổng hợp 9 bài tập Tự luận tính toán</h2>
           <p>
-            Bao gồm <strong>Bài 1</strong> (ngành may mặc 2015), <strong>7 bài tập tính toán</strong> điển hình và câu tính toán từ <strong>Đề kỳ hè 2025-2026 (Đề 01)</strong>.
+            Các bài tập tính toán của thầy <strong>Văn Công Vũ</strong> (Bài 1–8) cùng câu tính toán từ <strong>Đề kỳ hè 2025-2026 (Đề 01)</strong>.
             Tự giải trước rồi bấm <strong>Hiện đáp án &amp; Lời giải</strong> ở từng bài để đối chiếu từng bước.
           </p>
         </div>
@@ -362,7 +369,7 @@
   <footer class="app-footer">
     <div class="container">
       <p>
-        Tài liệu ôn tập môn <strong>Kinh tế chính trị Mác - Lênin</strong> · Trường ĐH Bách khoa - ĐH Đà Nẵng (DUT) · Bài tập cô <strong>Nguyễn Thị Kiều Trinh</strong>.
+        Tài liệu ôn tập môn <strong>Kinh tế chính trị Mác - Lênin</strong> · Trường ĐH Bách khoa - ĐH Đà Nẵng (DUT) · Trắc nghiệm cô <strong>Nguyễn Thị Kiều Trinh</strong> &amp; Bài tập tính toán thầy <strong>Văn Công Vũ</strong>.
       </p>
     </div>
   </footer>

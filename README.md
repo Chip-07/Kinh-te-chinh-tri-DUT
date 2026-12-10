@@ -1,6 +1,6 @@
 # Ôn tập Kinh tế chính trị Mác - Lênin (DUT)
 
-Ứng dụng web ôn tập trắc nghiệm **Đúng / Sai** và **Tự luận tính toán** cuối kỳ môn **Kinh tế chính trị Mác - Lênin** dành cho sinh viên **Trường Đại học Bách khoa - Đại học Đà Nẵng (DUT)**, tổng hợp từ bộ **190 câu bài tập của cô Nguyễn Thị Kiều Trinh**, **6 đề thi mẫu cuối kỳ các năm tại DUT** và **9 bài tập tự luận tính toán**.
+Ứng dụng web ôn tập trắc nghiệm **Đúng / Sai** và **Tự luận tính toán** cuối kỳ môn **Kinh tế chính trị Mác - Lênin** dành cho sinh viên **Trường Đại học Bách khoa - Đại học Đà Nẵng (DUT)**, tổng hợp từ bộ **190 câu bài tập của cô Nguyễn Thị Kiều Trinh**, **6 đề thi mẫu cuối kỳ các năm tại DUT** và **9 bài tập tự luận tính toán của thầy Văn Công Vũ**.
 
 👉 **Truy cập trực tiếp tại:** https://chip-07.github.io/Kinh-te-chinh-tri-DUT/
 

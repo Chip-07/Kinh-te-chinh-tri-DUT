@@ -161,6 +161,7 @@
 
     $('statDone').textContent = `${doneCount}/${ALL_QUESTIONS.length}`;
     $('statCorrect').textContent = correctCount;
+    $('statWrong').textContent = wrongCount;
     $('statAccuracy').textContent = `${accuracy}%`;
 
     const wrongBtn = $('startWrongBtn');
@@ -258,10 +259,15 @@
     $('qChapterBadge').textContent = `Chương ${q.chapter} · Câu ${q.num}`;
     $('practiceQuestionText').textContent = q.question;
 
-    // Progress bar (based on answered in this session)
-    const answeredCount = questions.filter((item) => answers[item.id] !== undefined).length;
+    // Progress bar & live correct/wrong stats (based on answered in this session)
+    const answeredItems = questions.filter((item) => answers[item.id] !== undefined);
+    const answeredCount = answeredItems.length;
+    const sessionCorrect = answeredItems.filter((item) => answers[item.id] === item.answer).length;
+    const sessionWrong = answeredCount - sessionCorrect;
+
     $('practiceProgressBar').style.width = `${Math.round((answeredCount / total) * 100)}%`;
-    $('sidebarStats').textContent = `${answeredCount}/${total}`;
+    $('practiceScoreSummary').innerHTML = `<span class="text-success">✅ Đúng: ${sessionCorrect}</span> · <span class="text-danger">❌ Sai: ${sessionWrong}</span>`;
+    $('sidebarStats').textContent = `${answeredCount}/${total} (Đúng ${sessionCorrect} · Sai ${sessionWrong})`;
 
     // Options
     const btnTrue = $('btnTrue');
