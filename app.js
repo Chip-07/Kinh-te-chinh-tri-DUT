@@ -72,10 +72,38 @@
     </div>
   `;
 
+  const LAW_POLICY_TABLE_HTML = `
+    <div class="exp-table-wrap">
+      <div class="exp-table-title">📊 So sánh Quy luật kinh tế và Chính sách kinh tế</div>
+      <table class="exp-table">
+        <thead>
+          <tr>
+            <th>Tiêu chí</th>
+            <th>Quy luật KT</th>
+            <th>Chính sách KT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tính chất</strong></td>
+            <td>Mang tính <strong>khách quan</strong>, không thay đổi được</td>
+            <td>Thay đổi được, mang tính chất <strong>chủ quan</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Cơ sở hình thành</strong></td>
+            <td>Hoạt động KT → thiết lập quan hệ KT → quy luật KT</td>
+            <td>Quy luật KT → chính sách KT</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+
   function getExplanationTablesHtml(q) {
     let html = '';
     if (q.showGTable) html += G_FACTORS_TABLE_HTML;
     if (q.showTbTable) html += TB_ACCUMULATION_TABLE_HTML;
+    if (q.showLawTable) html += LAW_POLICY_TABLE_HTML;
     return html;
   }
 

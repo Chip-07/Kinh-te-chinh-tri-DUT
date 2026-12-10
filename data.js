@@ -37,7 +37,8 @@ const CHAPTERS = [
         "num": 4,
         "question": "Quy luật kinh tế là những mối liên hệ phản ánh bản chất, chủ quan, lặp đi lặp lại của các hiện tượng tự nhiên đang diễn ra xung quanh cuộc sống của con người.",
         "answer": false,
-        "explanation": "Vì mang tính khách quan và lặp đi lặp lại của các hoạt động kinh tế."
+        "explanation": "Vì mang tính khách quan và lặp đi lặp lại của các hoạt động kinh tế.",
+        "showLawTable": true
       },
       {
         "id": "c1_q5",
@@ -45,7 +46,8 @@ const CHAPTERS = [
         "num": 5,
         "question": "Chính sách kinh tế là sự vận dụng của các quy luật kinh tế vào quản lý nền kinh tế nên nó phải mang tính chất khách quan.",
         "answer": false,
-        "explanation": "Vì nó là sản phẩm chủ quan của con người trên cơ sở nhận thức và vận dụng các quy luật khách quan."
+        "explanation": "Vì nó là sản phẩm chủ quan của con người trên cơ sở nhận thức và vận dụng các quy luật khách quan.",
+        "showLawTable": true
       },
       {
         "id": "c1_q6",
@@ -53,7 +55,8 @@ const CHAPTERS = [
         "num": 6,
         "question": "Chính sách kinh tế là sự vận dụng của các quy luật kinh tế vào quản lý nền kinh tế của con người nên nó phải mang tính chất chủ quan.",
         "answer": true,
-        "explanation": "Vì nó là những biện pháp do nhà nước đề ra để tác động vào nền kinh tế."
+        "explanation": "Vì nó là những biện pháp do nhà nước đề ra để tác động vào nền kinh tế.",
+        "showLawTable": true
       },
       {
         "id": "c1_q7",
@@ -61,7 +64,8 @@ const CHAPTERS = [
         "num": 7,
         "question": "Chính sách kinh tế là sự vận dụng của các quy luật kinh tế vào quản lý nền kinh tế nên chính sách kinh tế chính là quy luật kinh tế.",
         "answer": false,
-        "explanation": "Vì quy luật kinh tế mang tính khách quan, chính sách kinh tế mang tính chủ quan."
+        "explanation": "Vì quy luật kinh tế mang tính khách quan, chính sách kinh tế mang tính chủ quan.",
+        "showLawTable": true
       },
       {
         "id": "c1_q8",
@@ -69,7 +73,8 @@ const CHAPTERS = [
         "num": 8,
         "question": "Quy luật kinh tế là khách quan, do đó không cần thực hiện các hoạt động kinh tế thì quy luật kinh tế vẫn tác động đến nền kinh tế.",
         "answer": false,
-        "explanation": "Vì chỉ phát huy khi thông qua hoạt động kinh tế."
+        "explanation": "Vì chỉ phát huy khi thông qua hoạt động kinh tế.",
+        "showLawTable": true
       },
       {
         "id": "c1_q9",
@@ -77,7 +82,8 @@ const CHAPTERS = [
         "num": 9,
         "question": "Quy luật kinh tế cũng giống như quy luật tự nhiên vì đều không phụ thuộc vào ý muốn chủ quan của con người.",
         "answer": true,
-        "explanation": "Vì nó diễn ra độc lập."
+        "explanation": "Vì nó diễn ra độc lập.",
+        "showLawTable": true
       },
       {
         "id": "c1_q10",
@@ -85,7 +91,8 @@ const CHAPTERS = [
         "num": 10,
         "question": "Giống như quy luật tự nhiên, quy luật kinh tế là khách quan, do đó con người có hay không thực hiện các hoạt động kinh tế thì nó vẫn tác động đến con người.",
         "answer": false,
-        "explanation": "Vì quy luật kinh tế chỉ phát huy khi có hoạt động kinh tế của con người."
+        "explanation": "Vì quy luật kinh tế chỉ phát huy khi có hoạt động kinh tế của con người.",
+        "showLawTable": true
       }
     ]
   },
@@ -1833,7 +1840,8 @@ const MOCK_EXAMS = [
         "num": 2,
         "question": "Quy luật kinh tế có tính chất khách quan, do đó chúng tác động không cần thông qua hoạt động kinh tế của con người.",
         "answer": false,
-        "explanation": "Quy luật kinh tế mang tính khách quan nhưng khác với quy luật tự nhiên ở chỗ quy luật kinh tế chỉ phát huy tác dụng thông qua các hoạt động kinh tế của con người."
+        "explanation": "Quy luật kinh tế mang tính khách quan nhưng khác với quy luật tự nhiên ở chỗ quy luật kinh tế chỉ phát huy tác dụng thông qua các hoạt động kinh tế của con người.",
+        "showLawTable": true
       },
       {
         "id": "e5_q3",
