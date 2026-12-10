@@ -1142,7 +1142,7 @@ const CHAPTERS = [
         "num": 59,
         "question": "Tỷ suất lợi nhuận bình quân là tỷ suất lợi nhuận mà nhà tư bản thu được trong mọi trường hợp.",
         "answer": false,
-        "explanation": "Vì đây là tỷ suất lợi nhuận bình quân của các ngành kinh tế không phải mức cố định thu được trong mọi trường hợp cá biệt."
+        "explanation": "Tỷ suất lợi nhuận bình quân chỉ hình thành do cạnh tranh giữa các ngành."
       },
       {
         "id": "c3_q60",
