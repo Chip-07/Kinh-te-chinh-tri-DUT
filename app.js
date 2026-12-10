@@ -6,6 +6,42 @@
   // Flattened list of all 190 chapter questions
   const ALL_QUESTIONS = CHAPTERS.flatMap((ch) => ch.questions);
 
+  const G_FACTORS_TABLE_HTML = `
+    <div class="exp-table-wrap">
+      <div class="exp-table-title">📊 Các nhân tố ảnh hưởng đến lượng giá trị hàng hóa (G)</div>
+      <table class="exp-table">
+        <thead>
+          <tr>
+            <th>Nhân tố</th>
+            <th>Tổng giá trị hàng hóa<br><small>(VD: 60 phút)</small></th>
+            <th>Tổng sản phẩm<br><small>(VD: 6 sp)</small></th>
+            <th>Giá trị 1 đơn vị HH<br><small>(VD: 10 phút/sp)</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Cường độ lao động ↑</strong><br><small>(hao phí sức lao động)</small></td>
+            <td><span class="badge-up">Tăng</span></td>
+            <td><span class="badge-up">Tăng</span></td>
+            <td><span class="badge-same">Không thay đổi</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Thời gian lao động ↑</strong></td>
+            <td><span class="badge-up">Tăng</span></td>
+            <td><span class="badge-up">Tăng</span></td>
+            <td><span class="badge-same">Không thay đổi</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Năng suất lao động ↑</strong></td>
+            <td><span class="badge-same">Không thay đổi</span></td>
+            <td><span class="badge-up">Tăng</span></td>
+            <td><span class="badge-down">Giảm</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+
   // State
   let progressMap = loadJSON(STORAGE_PROGRESS_KEY, {}); // { [qId]: { chosen: boolean, correct: boolean } }
   let examBestScores = loadJSON(STORAGE_EXAM_KEY, {});  // { [examId]: { bestCorrect: number, total: number } }
@@ -254,8 +290,15 @@
         ? `✅ Chính xác! Đáp án là ${answerLabel}.`
         : `❌ Chưa chính xác! Đáp án đúng là ${answerLabel}.`;
       expText.textContent = q.explanation;
+      const oldTable = expBox.querySelector('.exp-table-wrap');
+      if (oldTable) oldTable.remove();
+      if (q.showGTable) {
+        expBox.insertAdjacentHTML('beforeend', G_FACTORS_TABLE_HTML);
+      }
     } else {
       expBox.classList.add('hidden');
+      const oldTable = expBox.querySelector('.exp-table-wrap');
+      if (oldTable) oldTable.remove();
     }
 
     // Navigation buttons
@@ -524,6 +567,7 @@
         </div>
         <div class="review-exp">
           <strong>Giải thích:</strong> ${q.explanation}
+          ${q.showGTable ? G_FACTORS_TABLE_HTML : ''}
         </div>
       `;
       reviewList.appendChild(card);

@@ -284,7 +284,8 @@ const CHAPTERS = [
         "num": 24,
         "question": "Năng suất lao động và cường độ lao động đều có tác động như nhau đến lượng giá trị đơn vị hàng hóa và lượng giá trị tổng đơn vị hàng hóa.",
         "answer": false,
-        "explanation": "Vì tác động khác nhau: Tăng năng suất giảm giá trị của một đơn vị hàng hóa, lượng giá trị tổng đơn vị hàng hóa không đổi; Tăng cường độ lao động làm tăng lượng giá trị tổng đơn vị hàng hóa, lượng giá trị đơn vị hàng không đổi."
+        "explanation": "Vì tác động khác nhau: Tăng năng suất giảm giá trị của một đơn vị hàng hóa, lượng giá trị tổng đơn vị hàng hóa không đổi; Tăng cường độ lao động làm tăng lượng giá trị tổng đơn vị hàng hóa, lượng giá trị đơn vị hàng không đổi.",
+        "showGTable": true
       },
       {
         "id": "c2_q25",
@@ -292,7 +293,8 @@ const CHAPTERS = [
         "num": 25,
         "question": "Kéo dài thời gian lao động và tăng cường độ lao động đều có tác động như nhau đến lượng giá trị hàng hóa.",
         "answer": true,
-        "explanation": "Vì cả 2 đều làm tăng tổng hao phí trong một chu kỳ."
+        "explanation": "Vì cả 2 đều làm tăng tổng hao phí trong một chu kỳ.",
+        "showGTable": true
       },
       {
         "id": "c2_q26",
@@ -300,7 +302,8 @@ const CHAPTERS = [
         "num": 26,
         "question": "Việc kéo dài thời gian lao động sẽ làm cho lượng giá trị một đơn vị hàng hóa giảm xuống.",
         "answer": false,
-        "explanation": "Vì việc kéo dài thời gian lao động làm tổng lượng giá trị hàng hóa tăng lên còn lượng giá trị một đơn vị không đổi."
+        "explanation": "Vì việc kéo dài thời gian lao động làm tổng lượng giá trị hàng hóa tăng lên còn lượng giá trị một đơn vị không đổi.",
+        "showGTable": true
       },
       {
         "id": "c2_q27",
@@ -308,7 +311,8 @@ const CHAPTERS = [
         "num": 27,
         "question": "Việc kéo dài thời gian lao động sẽ làm cho lượng giá trị tổng đơn vị hàng hóa giảm xuống.",
         "answer": false,
-        "explanation": "Vì việc kéo dài thời gian lao động sẽ làm cho lượng giá trị tổng đơn vị hàng hóa tăng lên."
+        "explanation": "Vì việc kéo dài thời gian lao động sẽ làm cho lượng giá trị tổng đơn vị hàng hóa tăng lên.",
+        "showGTable": true
       },
       {
         "id": "c2_q28",
@@ -316,7 +320,8 @@ const CHAPTERS = [
         "num": 28,
         "question": "Năng suất lao động tăng sẽ làm cho lượng giá trị đơn vị hàng hóa giảm xuống, đồng thời làm cho lượng giá trị tổng đơn vị hàng hóa cũng giảm theo.",
         "answer": false,
-        "explanation": "Khi năng suất lao động tăng thì lượng giá trị tổng đơn vị hàng hóa không đổi."
+        "explanation": "Khi năng suất lao động tăng thì lượng giá trị tổng đơn vị hàng hóa không đổi.",
+        "showGTable": true
       },
       {
         "id": "c2_q29",
@@ -324,7 +329,8 @@ const CHAPTERS = [
         "num": 29,
         "question": "Cường độ lao động tăng lên không làm cho lượng giá trị đơn vị hàng hóa thay đổi, do đó không làm thay đổi lượng giá trị tổng đơn vị hàng hóa.",
         "answer": false,
-        "explanation": "Vì cường độ lao động tăng thì lượng giá trị tổng đơn vị hàng hóa cũng tăng."
+        "explanation": "Vì cường độ lao động tăng thì lượng giá trị tổng đơn vị hàng hóa cũng tăng.",
+        "showGTable": true
       },
       {
         "id": "c2_q30",
@@ -1652,7 +1658,8 @@ const MOCK_EXAMS = [
         "num": 3,
         "question": "Khi năng suất lao động tăng lên sẽ làm tăng tổng số giá trị hàng hóa được tạo ra và giá trị của một đơn vị hàng hóa sẽ giảm xuống.",
         "answer": false,
-        "explanation": "Khi năng suất lao động tăng lên, giá trị của một đơn vị hàng hóa sẽ giảm xuống, nhưng tổng số giá trị hàng hóa được tạo ra trong cùng một khoảng thời gian là không đổi."
+        "explanation": "Khi năng suất lao động tăng lên, giá trị của một đơn vị hàng hóa sẽ giảm xuống, nhưng tổng số giá trị hàng hóa được tạo ra trong cùng một khoảng thời gian là không đổi.",
+        "showGTable": true
       },
       {
         "id": "e2_q4",
@@ -1717,7 +1724,8 @@ const MOCK_EXAMS = [
         "num": 4,
         "question": "Khi năng suất lao động tăng, cường độ lao động giảm, các nhân tố khác không đổi thì giá trị của một đơn vị hàng hóa sẽ giảm xuống.",
         "answer": true,
-        "explanation": "Năng suất lao động tăng làm giảm lượng giá trị của một đơn vị hàng hóa; trong khi cường độ lao động thay đổi không làm ảnh hưởng đến giá trị một đơn vị hàng hóa. Vì vậy giá trị đơn vị hàng hóa sẽ giảm xuống."
+        "explanation": "Năng suất lao động tăng làm giảm lượng giá trị của một đơn vị hàng hóa; trong khi cường độ lao động thay đổi không làm ảnh hưởng đến giá trị một đơn vị hàng hóa. Vì vậy giá trị đơn vị hàng hóa sẽ giảm xuống.",
+        "showGTable": true
       },
       {
         "id": "e3_q5",
@@ -1884,7 +1892,8 @@ const MOCK_EXAMS = [
         "num": 3,
         "question": "Khi cường độ lao động và thời gian lao động đều tăng và các nhân tố khác không đổi thì giá trị của một đơn vị hàng hóa không đổi.",
         "answer": true,
-        "explanation": "Tăng cường độ lao động hay kéo dài thời gian lao động đều làm tổng lượng sản phẩm và tổng lượng giá trị tăng theo cùng tỷ lệ, nên giá trị của một đơn vị hàng hóa không đổi."
+        "explanation": "Tăng cường độ lao động hay kéo dài thời gian lao động đều làm tổng lượng sản phẩm và tổng lượng giá trị tăng theo cùng tỷ lệ, nên giá trị của một đơn vị hàng hóa không đổi.",
+        "showGTable": true
       },
       {
         "id": "e6_q4",
