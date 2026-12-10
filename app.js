@@ -74,7 +74,8 @@
     practiceQuiz: $('practiceQuizView'),
     examHome: $('examHomeView'),
     examQuiz: $('examQuizView'),
-    examResult: $('examResultView')
+    examResult: $('examResultView'),
+    calcHome: $('calcHomeView')
   };
 
   function showView(name) {
@@ -137,13 +138,17 @@
     currentMode = mode;
     $('navPractice').classList.toggle('active', mode === 'practice');
     $('navExam').classList.toggle('active', mode === 'exam');
+    $('navCalc').classList.toggle('active', mode === 'calc');
 
     if (mode === 'practice') {
       renderPracticeHome();
       showView('practiceHome');
-    } else {
+    } else if (mode === 'exam') {
       renderExamHome();
       showView('examHome');
+    } else {
+      renderCalcProblems();
+      showView('calcHome');
     }
   }
 
@@ -576,11 +581,67 @@
     showView('examResult');
   }
 
+  // ==================== CALCULATION ESSAY PROBLEMS ====================
+  let allCalcRevealed = false;
+
+  function renderCalcProblems() {
+    const list = $('calcProblemsList');
+    if (!list) return;
+    $('calcTotalCount').textContent = CALC_PROBLEMS.length;
+    allCalcRevealed = false;
+    $('toggleAllCalcBtn').textContent = '👁️ Hiện tất cả đáp án';
+    list.innerHTML = '';
+
+    CALC_PROBLEMS.forEach((prob) => {
+      const card = document.createElement('article');
+      card.className = 'calc-card';
+      card.innerHTML = `
+        <div class="calc-card-header">
+          <span class="pill pill-blue">${prob.badge}</span>
+          <h4>${prob.title}</h4>
+        </div>
+        <div class="calc-prompt">${prob.promptHtml}</div>
+        <div class="calc-actions">
+          <button class="btn btn-primary btn-sm calc-toggle-btn" type="button">👁️ Hiện đáp án &amp; Lời giải</button>
+        </div>
+        <div class="calc-solution hidden">
+          <div class="calc-solution-title">✅ Đáp án &amp; Lời giải chi tiết</div>
+          <div class="calc-solution-body">${prob.solutionHtml}</div>
+        </div>
+      `;
+
+      const toggleBtn = card.querySelector('.calc-toggle-btn');
+      const solBox = card.querySelector('.calc-solution');
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = solBox.classList.toggle('hidden');
+        toggleBtn.textContent = isHidden ? '👁️ Hiện đáp án & Lời giải' : '🙈 Ẩn đáp án';
+        toggleBtn.classList.toggle('btn-primary', isHidden);
+        toggleBtn.classList.toggle('btn-outline', !isHidden);
+      });
+
+      list.appendChild(card);
+    });
+  }
+
   // ==================== EVENT BINDINGS ====================
   function bindEvents() {
     $('brandHome').addEventListener('click', () => switchMainMode('practice'));
     $('navPractice').addEventListener('click', () => switchMainMode('practice'));
     $('navExam').addEventListener('click', () => switchMainMode('exam'));
+    $('navCalc').addEventListener('click', () => switchMainMode('calc'));
+
+    $('toggleAllCalcBtn').addEventListener('click', () => {
+      allCalcRevealed = !allCalcRevealed;
+      $('toggleAllCalcBtn').textContent = allCalcRevealed ? '🙈 Ẩn tất cả đáp án' : '👁️ Hiện tất cả đáp án';
+      document.querySelectorAll('#calcProblemsList .calc-card').forEach((card) => {
+        const solBox = card.querySelector('.calc-solution');
+        const toggleBtn = card.querySelector('.calc-toggle-btn');
+        solBox.classList.toggle('hidden', !allCalcRevealed);
+        toggleBtn.textContent = allCalcRevealed ? '🙈 Ẩn đáp án' : '👁️ Hiện đáp án & Lời giải';
+        toggleBtn.classList.toggle('btn-primary', !allCalcRevealed);
+        toggleBtn.classList.toggle('btn-outline', allCalcRevealed);
+      });
+    });
 
     // Practice Home buttons
     $('startAllOrdered').addEventListener('click', () => {

@@ -1096,3 +1096,99 @@ body {
   border: 1px solid var(--border);
 }
 
+/* Calculation Essay Problems */
+.calc-problems-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.calc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+
+.calc-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.calc-card-header h4 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.calc-prompt {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.calc-prompt p {
+  margin-bottom: 8px;
+}
+
+.calc-prompt ul,
+.calc-prompt ol {
+  padding-left: 22px;
+  margin-bottom: 10px;
+}
+
+.calc-prompt li {
+  margin-bottom: 5px;
+}
+
+.calc-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.calc-solution {
+  margin-top: 16px;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  animation: fadeIn 0.2s ease;
+}
+
+.calc-solution-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--success);
+  margin-bottom: 10px;
+}
+
+.calc-solution-body {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.calc-solution-body p {
+  margin-top: 10px;
+  margin-bottom: 6px;
+}
+
+.calc-solution-body p:first-child {
+  margin-top: 0;
+}
+
+.calc-solution-body ul {
+  padding-left: 20px;
+  margin-bottom: 6px;
+}
+
+.calc-solution-body li {
+  margin-bottom: 4px;
+}
+
+

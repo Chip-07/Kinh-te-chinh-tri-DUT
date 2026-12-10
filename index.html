@@ -30,6 +30,10 @@
           <span class="nav-icon">📝</span>
           <span>Thi thử (6 Đề DUT)</span>
         </button>
+        <button class="nav-btn" data-mode="calc" id="navCalc">
+          <span class="nav-icon">🧮</span>
+          <span>Tự luận tính toán (8 bài)</span>
+        </button>
       </nav>
 
       <button class="theme-toggle" id="themeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện Sáng / Tối">
@@ -320,6 +324,31 @@
       </div>
 
       <div class="review-list" id="examReviewList"></div>
+    </section>
+
+    <!-- ==================== CALCULATION ESSAY VIEW ==================== -->
+    <section id="calcHomeView" class="view hidden">
+      <div class="hero-card">
+        <div class="hero-info">
+          <span class="pill pill-blue">Phần tự luận tính toán · DUT</span>
+          <h2>Tổng hợp 8 bài tập Tự luận tính toán</h2>
+          <p>
+            Bao gồm câu tính toán từ <strong>Đề kỳ hè 2025-2026 (Đề 01)</strong> và <strong>7 bài tập tính toán</strong> điển hình.
+            Tự giải trước rồi bấm <strong>Hiện đáp án &amp; Lời giải</strong> ở từng bài để đối chiếu từng bước.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-value" id="calcTotalCount">8</span>
+            <span class="stat-label">Bài tập</span>
+          </div>
+          <div class="stat-box" style="display: flex; align-items: center;">
+            <button class="btn btn-outline btn-sm" id="toggleAllCalcBtn">👁️ Hiện tất cả đáp án</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-problems-list" id="calcProblemsList"></div>
     </section>
   </main>
 
