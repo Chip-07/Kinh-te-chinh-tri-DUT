@@ -1927,68 +1927,185 @@ const MOCK_EXAMS = [
   }
 ];
 
+const FORMULAS = [
+  {
+    "num": 1,
+    "name": "Giá trị hàng hóa",
+    "formula": "G = c + v + m",
+    "note": "c: tư bản bất biến; v: tư bản khả biến; m: giá trị thặng dư"
+  },
+  {
+    "num": 2,
+    "name": "Giá trị hàng hóa trong năm khi có khấu hao",
+    "formula": "G = khc1 + c2 + v + m",
+    "note": "khc1: khấu hao tư bản cố định (c1) trong 1 năm; c2: nguyên, nhiên, vật liệu"
+  },
+  {
+    "num": 3,
+    "name": "Khối lượng tiền cần thiết cho lưu thông",
+    "formula": "M = (P · Q) / V",
+    "note": "P: mức giá cả; Q: khối lượng hàng hóa; V: số vòng lưu thông của tiền"
+  },
+  {
+    "num": 4,
+    "name": "Khối lượng tiền cần thiết cho lưu thông (có bán chịu, khấu trừ)",
+    "formula": "M = [P · Q − (G1 + G2) + G3] / V",
+    "note": "G1: tổng giá cả hàng bán chịu; G2: tổng giá cả hàng khấu trừ; G3: tổng giá cả hàng đến kỳ thanh toán"
+  },
+  {
+    "num": 5,
+    "name": "Tốc độ chu chuyển của tư bản",
+    "formula": "n = CH / ch",
+    "note": "CH: thời gian của 1 năm; ch: thời gian 1 vòng chu chuyển"
+  },
+  {
+    "num": 6,
+    "name": "Tỷ suất giá trị thặng dư",
+    "formula": "m' = (m / v) · 100%  |  m' = (t' / t) · 100%",
+    "note": "t': thời gian lao động thặng dư; t: thời gian lao động tất yếu"
+  },
+  {
+    "num": 7,
+    "name": "Lưu thông hàng hóa giản đơn",
+    "formula": "H − T − H'",
+    "note": ""
+  },
+  {
+    "num": 8,
+    "name": "Lưu thông tư bản",
+    "formula": "T − H − T'",
+    "note": ""
+  },
+  {
+    "num": 9,
+    "name": "Thời gian lao động",
+    "formula": "t + t'",
+    "note": "Tổng thời gian lao động = t + t' (hay 1 = t + t' theo tỷ lệ)"
+  },
+  {
+    "num": 10,
+    "name": "Tư bản bất biến sau tích lũy",
+    "formula": "c_sau = c + Δc",
+    "note": "Δc: tư bản bất biến phụ thêm"
+  },
+  {
+    "num": 11,
+    "name": "Tư bản khả biến sau tích lũy",
+    "formula": "v_sau = v_đầu + Δv",
+    "note": "Δv: tư bản khả biến phụ thêm"
+  },
+  {
+    "num": 12,
+    "name": "Tỷ suất lợi nhuận",
+    "formula": "p' = [m / (c + v)] · 100%",
+    "note": ""
+  },
+  {
+    "num": 13,
+    "name": "Lợi nhuận",
+    "formula": "p = p' · k",
+    "note": ""
+  },
+  {
+    "num": 14,
+    "name": "Tỷ suất lợi nhuận bình quân",
+    "formula": "p̄' = [∑(m) / ∑(c + v)] · 100%",
+    "note": ""
+  },
+  {
+    "num": 15,
+    "name": "Lợi nhuận bình quân",
+    "formula": "p̄ = p̄' · k",
+    "note": ""
+  },
+  {
+    "num": 16,
+    "name": "Tỷ suất lợi tức",
+    "formula": "z' = (Z / TB cho vay) · 100%",
+    "note": ""
+  },
+  {
+    "num": 17,
+    "name": "Chi phí sản xuất (chi phí hàng hóa)",
+    "formula": "k = c + v  (hoặc k = khc1 + c2 + v)",
+    "note": ""
+  },
+  {
+    "num": 18,
+    "name": "Giá cả sản xuất",
+    "formula": "Giá cả sx = k + p̄",
+    "note": ""
+  },
+  {
+    "num": 19,
+    "name": "Cấu tạo hữu cơ của tư bản",
+    "formula": "c / v = a / b",
+    "note": "c: tư bản bất biến; v: tư bản khả biến"
+  }
+];
+
 const CALC_PROBLEMS = [
   {
     "id": "calc_1",
     "badge": "Bài 1 (Ngành may mặc 2015)",
     "title": "Bài 1: Xác định tư bản bất biến, khả biến, cố định, lưu động, cơ cấu G, c/v và tích lũy",
     "promptHtml": "\n          <p>Một doanh nghiệp tư bản ngành may mặc có số liệu về chi phí sản xuất trong năm 2015 như sau:</p>\n          <ul>\n            <li>Khấu hao máy móc, thiết bị mỗi năm: <strong>3,5 triệu USD</strong>.</li>\n            <li>Chi phí cho nguyên liệu, vật liệu phụ, nhiên liệu: <strong>3 triệu USD</strong>, ba tháng mua một lần.</li>\n            <li>Khấu hao kho tàng, nhà xưởng, các công trình khác phục vụ cho sản xuất mỗi năm: <strong>2,5 triệu USD</strong>.</li>\n            <li>Trả lương công nhân và lao động quản lí một tháng: <strong>0,5 triệu USD</strong>.</li>\n          </ul>\n          <p><strong>Yêu cầu:</strong></p>\n          <ol>\n            <li>Xác định giá trị tư bản bất biến, giá trị tư bản khả biến và giá trị tư bản cố định, giá trị tư bản lưu động mà doanh nghiệp đã chi phí trong năm.</li>\n            <li>Xác định cơ cấu giá trị của tổng số hàng hóa được sản xuất trong năm và cấu tạo hữu cơ của tư bản (biết rằng thời gian lao động thặng dư gấp 1,2 lần thời gian lao động tất yếu và tư bản cố định có thời gian sử dụng là 15 năm).</li>\n            <li>Xác định giá trị mỗi sản phẩm biết rằng mỗi năm sản xuất được 100.000 sản phẩm.</li>\n            <li>Giả định cấu tạo hữu cơ của tư bản không đổi, nếu doanh nghiệp dành 50% giá trị thặng dư để tích lũy, mở rộng sản xuất cho năm 2016 thì lượng tư bản bất biến và tư bản khả biến phụ thêm là bao nhiêu?</li>\n          </ol>\n        ",
-    "solutionHtml": "\n          <p><strong>Tóm tắt:</strong></p>\n          <ul>\n            <li>khc1 (máy móc, thiết bị)/năm = 3,5 triệu USD; khc1 (kho tàng, nhà xưởng)/năm = 2,5 triệu USD ⇒ <strong>khc1 = 3,5 + 2,5 = 6 triệu USD/năm</strong></li>\n            <li>Chi phí c2 / 3 tháng = 3 triệu ⇒ <strong>c2 = 3 × 4 = 12 triệu USD/năm</strong></li>\n            <li>v / 1 tháng = 0,5 triệu ⇒ <strong>v = 0,5 × 12 = 6 triệu USD/năm</strong></li>\n          </ul>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>GTTB bất biến đã chi phí trong năm: c = khc1 + c2 = 6 + 12 = <strong>18 triệu USD</strong></li>\n            <li>GTTB khả biến: v = <strong>6 triệu USD</strong></li>\n            <li>GTTB cố định (khấu hao trong năm): khc1 = <strong>6 triệu USD</strong></li>\n            <li>GTTB lưu động: c2 + v = 12 + 6 = <strong>18 triệu USD</strong></li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>Ta có: t' = 1,2t ⇒ m' = 120% ⇒ m = 1,2 × v = 1,2 × 6 = <strong>7,2 triệu USD</strong></li>\n            <li>c1 có thời gian sử dụng 15 năm ⇒ c1 = khc1 × 15 = 6 × 15 = 90 triệu USD</li>\n            <li>Cơ cấu giá trị tổng số hàng hóa trong năm: G = khc1 + c2 + v + m = 6 + 12 + 6 + 7,2 = <strong>31,2 triệu USD</strong></li>\n            <li>Cấu tạo hữu cơ: (c1 + c2) / v = (khc1 × 15 + c2) / v = (6 × 15 + 12) / 6 = <strong>17/1</strong></li>\n          </ul>\n          <p><strong>3/</strong> Giá trị của mỗi sản phẩm: G / 100.000 = (31,2 × 10<sup>6</sup>) / 100.000 = <strong>312 USD/sp</strong></p>\n          <p><strong>4/</strong> Giá trị tích lũy: m2 = m × 50% = 7,2 × 0,5 = <strong>3,6 triệu USD</strong></p>\n          <ul>\n            <li>Ta có hệ: Δc + Δv = 3,6 và Δc / Δv = 17/1</li>\n            <li>⇒ Δv = 3,6 / 18 = <strong>0,2 triệu USD</strong>; Δc = 3,6 − 0,2 = <strong>3,4 triệu USD</strong></li>\n          </ul>\n        "
+    "solutionHtml": "\n          <p><strong>Tóm tắt:</strong></p>\n          <ul>\n            <li>khc1 (máy móc, thiết bị)/năm = 3,5 triệu USD; khc1 (kho tàng, nhà xưởng)/năm = 2,5 triệu USD ⇒ <strong>khc1 = 3,5 + 2,5 = 6 triệu USD/năm</strong></li>\n            <li>Chi phí c2 / 3 tháng = 3 triệu ⇒ <strong>c2 = 3 × 4 = 12 triệu USD/năm</strong></li>\n            <li>v / 1 tháng = 0,5 triệu ⇒ <strong>v = 0,5 × 12 = 6 triệu USD/năm</strong></li>\n          </ul>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>Giá trị tư bản bất biến đã chi phí trong năm: khc1 + c2 = 6 + 12 = <strong>18 triệu USD</strong></li>\n            <li>Giá trị tư bản khả biến: v = <strong>6 triệu USD</strong></li>\n            <li>Giá trị tư bản cố định (khấu hao trong năm): khc1 = <strong>6 triệu USD</strong></li>\n            <li>Giá trị tư bản lưu động: c2 + v = 12 + 6 = <strong>18 triệu USD</strong></li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>Ta có: t' = 1,2t ⇒ m' = (t'/t) · 100% = 120% ⇒ m = m' · v = 1,2 · 6 = <strong>7,2 triệu USD</strong></li>\n            <li>c1 có thời gian sử dụng 15 năm ⇒ c1 = khc1 · 15 = 6 · 15 = 90 triệu USD</li>\n            <li>Cơ cấu giá trị tổng số hàng hóa trong năm: G = khc1 + c2 + v + m = 6 + 12 + 6 + 7,2 = <strong>31,2 triệu USD</strong></li>\n            <li>Cấu tạo hữu cơ: c / v = (c1 + c2) / v = (khc1 · 15 + c2) / v = (6 · 15 + 12) / 6 = <strong>17/1</strong></li>\n          </ul>\n          <p><strong>3/</strong> Giá trị mỗi sản phẩm = G / 100.000 = (31,2 · 10<sup>6</sup>) / 100.000 = <strong>312 USD/sản phẩm</strong></p>\n          <p><strong>4/</strong> Phần m dùng để tích lũy = 50% · m = 0,5 · 7,2 = <strong>3,6 triệu USD</strong></p>\n          <ul>\n            <li>Ta có: Δc + Δv = 3,6 và Δc / Δv = 17/1</li>\n            <li>⇒ Δv = 3,6 / 18 = <strong>0,2 triệu USD</strong>; Δc = 3,6 − 0,2 = <strong>3,4 triệu USD</strong></li>\n          </ul>\n        "
   },
   {
     "id": "calc_2",
     "badge": "Bài 2",
-    "title": "Bài 2: Tính m', c/v, giá trị 1 đơn vị hàng hóa, tích lũy và so sánh P'",
-    "promptHtml": "\n          <p>Cho dữ liệu ban đầu của một doanh nghiệp: Giá trị thặng dư sản xuất mỗi năm (m) là <strong>2.250 đơn vị tiền tệ</strong>; thời gian lao động tất yếu (t) bằng <strong>4/7 tổng thời gian lao động (T)</strong>; tư bản bất biến (c) chiếm <strong>6,3/7,5 tổng giá trị tư bản (c + v)</strong>.</p>\n          <p><strong>Yêu cầu:</strong></p>\n          <ol>\n            <li>Xác định tỷ suất giá trị thặng dư (m') và cấu tạo hữu cơ của tư bản (c/v).</li>\n            <li>Xác định giá trị của 1 đơn vị hàng hóa, biết: Tư bản cố định (c1) chiếm 80% giá trị tư bản bất biến, khấu hao trong 12 năm; năng suất lao động là 2.500 sản phẩm/năm (coi giá cả bằng giá trị).</li>\n            <li>Xác định quy mô c và v sau khi tích lũy, biết doanh nghiệp dành 65% giá trị thặng dư để tích lũy và c/v không đổi.</li>\n            <li>Tỷ suất lợi nhuận (P') sau tích lũy thay đổi thế nào so với trước khi tích lũy, nếu m' sau tích lũy là 90%?</li>\n          </ol>\n        ",
-    "solutionHtml": "\n          <p><strong>Tóm tắt:</strong> m = 2.250; t = (4/7)T; c = (6,3/7,5)(c + v) = 0,84(c + v)</p>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>t = (4/7)T ⇒ t' = (3/7)T ⇒ m' = (t'/t) × 100% = <strong>75%</strong></li>\n            <li>c = 0,84(c + v) ⇒ 0,16c = 0,84v ⇒ <strong>c/v = 5,25/1</strong></li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>v = m / m' = 2.250 / 75% = <strong>3.000</strong> ⇒ c = 5,25 × 3.000 = <strong>15.750</strong></li>\n            <li>c1 = 80% × 15.750 = 12.600 ⇒ khc1 = 12.600 / 12 = <strong>1.050</strong>; c2 = 20% × 15.750 = <strong>3.150</strong></li>\n            <li>Tổng giá trị hàng hóa: G = khc1 + c2 + v + m = 1.050 + 3.150 + 3.000 + 2.250 = <strong>9.450</strong></li>\n            <li>Giá trị 1 sản phẩm: G / 2.500 = 9.450 / 2.500 = <strong>3,78 đvtt/sp</strong></li>\n          </ul>\n          <p><strong>3/</strong></p>\n          <ul>\n            <li>Giá trị tích lũy: m2 = 65% × 2.250 = <strong>1.462,5</strong></li>\n            <li>Ta có: Δc + Δv = 1.462,5 và Δc / Δv = 5,25/1 ⇒ Δv = 1.462,5 / 6,25 = <strong>234</strong>; Δc = <strong>1.228,5</strong></li>\n            <li>C<sub>mới</sub> = 15.750 + 1.228,5 = <strong>16.978,5</strong>; V<sub>mới</sub> = 3.000 + 234 = <strong>3.234</strong></li>\n          </ul>\n          <p><strong>4/</strong></p>\n          <ul>\n            <li>Trước tích lũy: P'<sub>1</sub> = 2.250 / (15.750 + 3.000) × 100% = <strong>12%</strong></li>\n            <li>Sau tích lũy (m'<sub>2</sub> = 90%): m<sub>mới</sub> = 90% × 3.234 = 2.910,6 ⇒ P'<sub>2</sub> = 2.910,6 / (16.978,5 + 3.234) × 100% = <strong>14,4%</strong></li>\n            <li>⇒ P' <strong>tăng 2,4%</strong> (từ 12% lên 14,4%)</li>\n          </ul>\n        "
+    "title": "Bài 2: Tính m', c/v, giá trị 1 đơn vị hàng hóa, tích lũy và so sánh p'",
+    "promptHtml": "\n          <p>Cho dữ liệu ban đầu của một doanh nghiệp: Giá trị thặng dư sản xuất mỗi năm (m) là <strong>2.250 đơn vị tiền tệ</strong>; thời gian lao động tất yếu (t) bằng <strong>4/7 tổng thời gian lao động</strong>; tư bản bất biến (c) chiếm <strong>6,3/7,5 tổng giá trị tư bản (c + v)</strong>.</p>\n          <p><strong>Yêu cầu:</strong></p>\n          <ol>\n            <li>Xác định tỷ suất giá trị thặng dư (m') và cấu tạo hữu cơ của tư bản (c/v).</li>\n            <li>Xác định giá trị của 1 đơn vị hàng hóa, biết: Tư bản cố định (c1) chiếm 80% giá trị tư bản bất biến, khấu hao trong 12 năm; năng suất lao động là 2.500 sản phẩm/năm (coi giá cả bằng giá trị).</li>\n            <li>Xác định tư bản bất biến sau tích lũy (c_sau) và tư bản khả biến sau tích lũy (v_sau), biết doanh nghiệp dành 65% giá trị thặng dư để tích lũy và c/v không đổi.</li>\n            <li>Tỷ suất lợi nhuận (p') sau tích lũy thay đổi thế nào so với trước khi tích lũy, nếu m' sau tích lũy là 90%?</li>\n          </ol>\n        ",
+    "solutionHtml": "\n          <p><strong>Tóm tắt:</strong> m = 2.250 (đơn vị tiền tệ); t = (4/7)(t + t'); c = (6,3/7,5)(c + v)</p>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>t = (4/7)(t + t') ⇒ t' = (3/7)(t + t') ⇒ t'/t = 3/4 ⇒ m' = (t'/t) · 100% = <strong>75%</strong></li>\n            <li>c = (6,3/7,5)(c + v) = 0,84(c + v) ⇒ 0,16c = 0,84v ⇒ <strong>c/v = 21/4 = 5,25</strong></li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>m' = (m/v) · 100% ⇒ v = m / m' = 2.250 / 75% = <strong>3.000</strong> ⇒ c = 5,25 · v = 5,25 · 3.000 = <strong>15.750</strong></li>\n            <li>c1 = 80% · c = 12.600 ⇒ khc1 = 12.600 / 12 = <strong>1.050</strong>; c2 = 20% · c = <strong>3.150</strong></li>\n            <li>Tổng giá trị hàng hóa trong năm: G = khc1 + c2 + v + m = 1.050 + 3.150 + 3.000 + 2.250 = <strong>9.450</strong></li>\n            <li>Giá trị 1 sản phẩm = G / 2.500 = 9.450 / 2.500 = <strong>3,78 (đơn vị tiền tệ/sản phẩm)</strong></li>\n          </ul>\n          <p><strong>3/</strong></p>\n          <ul>\n            <li>Phần m dùng để tích lũy = 65% · m = 0,65 · 2.250 = <strong>1.462,5</strong></li>\n            <li>Ta có: Δc + Δv = 1.462,5 và Δc / Δv = 5,25 ⇒ Δv = 1.462,5 / 6,25 = <strong>234</strong>; Δc = 1.462,5 − 234 = <strong>1.228,5</strong></li>\n            <li>c_sau = c + Δc = 15.750 + 1.228,5 = <strong>16.978,5</strong>; v_sau = v_đầu + Δv = 3.000 + 234 = <strong>3.234</strong></li>\n          </ul>\n          <p><strong>4/</strong></p>\n          <ul>\n            <li>Trước tích lũy: p' (cũ) = [m / (c + v)] · 100% = [2.250 / (15.750 + 3.000)] · 100% = <strong>12%</strong></li>\n            <li>Sau tích lũy (m' mới = 90%): m (mới) = m' · v_sau = 90% · 3.234 = 2.910,6</li>\n            <li>p' (mới) = [2.910,6 / (16.978,5 + 3.234)] · 100% = (2.910,6 / 20.212,5) · 100% = <strong>14,4%</strong></li>\n            <li>⇒ p' mới <strong>tăng 2,4%</strong> so với p' cũ</li>\n          </ul>\n        "
   },
   {
     "id": "calc_3",
     "badge": "Bài 3",
     "title": "Bài 3: Tính tỷ suất lợi nhuận bình quân, lợi nhuận bình quân và giá cả sản xuất",
-    "promptHtml": "\n          <p>Giả sử trong xã hội có các ngành sản xuất:</p>\n          <ul>\n            <li><strong>Ngành A:</strong> c<sub>A</sub> = 12.994 và chiếm tỷ lệ 7,3/8,5 tổng giá trị tư bản; t' = 1,35t.</li>\n            <li><strong>Ngành B:</strong> Tư bản đầu tư 11.130; P'<sub>B</sub> = 26%.</li>\n            <li><strong>Ngành C:</strong> Tư bản đầu tư 12.282; P'<sub>C</sub> = 32%.</li>\n          </ul>\n          <p><em>(Giả định tư bản cố định chuyển hết giá trị vào sản phẩm trong năm)</em></p>\n          <p><strong>Yêu cầu:</strong> 1) Tính tỷ suất lợi nhuận bình quân của xã hội. 2) Tính lợi nhuận bình quân và giá cả sản xuất của mỗi ngành.</p>\n        ",
-    "solutionHtml": "\n          <p><strong>1/ Tỷ suất lợi nhuận bình quân (P'<sub>tb</sub>):</strong></p>\n          <ul>\n            <li>Ngành A: c<sub>A</sub> + v<sub>A</sub> = 12.994 × (8,5/7,3) = <strong>15.130</strong> ⇒ v<sub>A</sub> = 15.130 − 12.994 = <strong>2.136</strong>; m'<sub>A</sub> = 135% ⇒ m<sub>A</sub> = 2.136 × 135% = <strong>2.883,6</strong></li>\n            <li>Ngành B: m<sub>B</sub> = 26% × 11.130 = <strong>2.893,8</strong></li>\n            <li>Ngành C: m<sub>C</sub> = 32% × 12.282 = <strong>3.930,24</strong></li>\n            <li>∑(c + v) = 15.130 + 11.130 + 12.282 = <strong>38.542</strong>; ∑m = 2.883,6 + 2.893,8 + 3.930,24 = <strong>9.707,64</strong></li>\n            <li>P'<sub>tb</sub> = (9.707,64 / 38.542) × 100% = <strong>25,188% ≈ 25,19%</strong></li>\n          </ul>\n          <p><strong>2/ Lợi nhuận bình quân (P<sub>tb</sub>) và Giá cả sản xuất (GCSX) (với K = c + v):</strong></p>\n          <ul>\n            <li>Ngành A: P<sub>tb(A)</sub> = 15.130 × 25,188% = <strong>3.810,94</strong>; GCSX<sub>A</sub> = 15.130 + 3.810,94 = <strong>18.940,94</strong></li>\n            <li>Ngành B: P<sub>tb(B)</sub> = 11.130 × 25,188% = <strong>2.803,42</strong>; GCSX<sub>B</sub> = 11.130 + 2.803,42 = <strong>13.933,42</strong></li>\n            <li>Ngành C: P<sub>tb(C)</sub> = 12.282 × 25,188% = <strong>3.093,28</strong>; GCSX<sub>C</sub> = 12.282 + 3.093,28 = <strong>15.375,28</strong></li>\n          </ul>\n        "
+    "promptHtml": "\n          <p>Giả sử trong xã hội có các ngành sản xuất:</p>\n          <ul>\n            <li><strong>Ngành A:</strong> c = 12.994 và chiếm tỷ lệ 7,3/8,5 tổng giá trị tư bản; t' = 1,35t.</li>\n            <li><strong>Ngành B:</strong> Tư bản đầu tư (c + v) = 11.130; p' = 26%.</li>\n            <li><strong>Ngành C:</strong> Tư bản đầu tư (c + v) = 12.282; p' = 32%.</li>\n          </ul>\n          <p><em>(Giả định tư bản cố định chuyển hết giá trị vào sản phẩm trong năm)</em></p>\n          <p><strong>Yêu cầu:</strong> 1) Xác định tỷ suất lợi nhuận bình quân của xã hội (p̄'). 2) Xác định lợi nhuận bình quân (p̄) và Giá cả sx của mỗi ngành.</p>\n        ",
+    "solutionHtml": "\n          <p><strong>1/ Tỷ suất lợi nhuận bình quân của xã hội (p̄'):</strong></p>\n          <ul>\n            <li>Ngành A: m' = (t'/t) · 100% = 135%; c = (7,3/8,5)(c + v) ⇒ c/v = 73/12 ⇒ v = <strong>2.136</strong>; c + v = <strong>15.130</strong> ⇒ m (ngành A) = v · m' = 2.136 · 135% = <strong>2.883,6</strong></li>\n            <li>Ngành B: m (ngành B) = p' · (c + v) = 26% · 11.130 = <strong>2.893,8</strong></li>\n            <li>Ngành C: m (ngành C) = p' · (c + v) = 32% · 12.282 = <strong>3.930,24</strong></li>\n            <li>∑(c + v) = 15.130 + 11.130 + 12.282 = <strong>38.542</strong>; ∑(m) = 2.883,6 + 2.893,8 + 3.930,24 = <strong>9.707,64</strong></li>\n            <li>p̄' = [∑(m) / ∑(c + v)] · 100% = (9.707,64 / 38.542) · 100% ≈ <strong>25,19%</strong></li>\n          </ul>\n          <p><strong>2/ Lợi nhuận bình quân (p̄ = p̄' · k) và Giá cả sx (Giá cả sx = k + p̄), với k = c + v:</strong></p>\n          <ul>\n            <li>Ngành A: p̄ = p̄' · k = 25,187% · 15.130 ≈ <strong>3.810,82</strong>; Giá cả sx = 15.130 + 3.810,82 = <strong>18.940,82</strong></li>\n            <li>Ngành B: p̄ = p̄' · k = 25,187% · 11.130 ≈ <strong>2.803,33</strong>; Giá cả sx = 11.130 + 2.803,33 = <strong>13.933,33</strong></li>\n            <li>Ngành C: p̄ = p̄' · k = 25,187% · 12.282 ≈ <strong>3.093,49</strong>; Giá cả sx = 12.282 + 3.093,49 = <strong>15.375,49</strong></li>\n          </ul>\n        "
   },
   {
     "id": "calc_4",
     "badge": "Bài 4",
-    "title": "Bài 4: Tính c, c/v, chi phí sản xuất K, giá trị hàng hóa G và tích lũy năm 2019",
-    "promptHtml": "\n          <p>Trong năm 2018, một doanh nghiệp có tổng tư bản đầu tư <strong>c + v = 1.560 tỷ đồng</strong>; c1 = 40%(c + v) dùng trong <strong>16 năm</strong>; nguyên, nhiên, vật liệu gấp 5 lần tiền lương (c2 = 5v); t' = 1,5t. Năm 2019, doanh nghiệp dành 40% giá trị thặng dư cho tiêu dùng, 60% dùng để tích lũy.</p>\n          <p><strong>Yêu cầu:</strong> 1) Tính c và c/v. 2) Tính K và G năm 2018. 3) Xác định c và v năm 2019 khi c/v không đổi.</p>\n        ",
-    "solutionHtml": "\n          <p><strong>Tóm tắt:</strong> c + v = 1.560; c1 = 40%(c + v) = 624 tỷ (dùng 16 năm); c2 = 5v; t' = 1,5t</p>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>Ta có: c1 + c2 + v = 1.560 ⇒ 624 + 5v + v = 1.560 ⇒ 6v = 936 ⇒ v = <strong>156 tỷ</strong>; c2 = 5 × 156 = <strong>780 tỷ</strong></li>\n            <li>c = c1 + c2 = 624 + 780 = <strong>1.404 tỷ đồng</strong> ⇒ <strong>c/v = 1.404 / 156 = 9/1</strong></li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>t' = 1,5t ⇒ m' = 150% ⇒ m = 156 × 150% = <strong>234 tỷ đồng</strong></li>\n            <li>khc1 = c1 / 16 = 624 / 16 = <strong>39 tỷ đồng</strong></li>\n            <li>Chi phí sản xuất năm 2018: K = khc1 + c2 + v = 39 + 780 + 156 = <strong>975 tỷ đồng</strong></li>\n            <li>Tổng giá trị hàng hóa năm 2018: G = K + m = 975 + 234 = <strong>1.209 tỷ đồng</strong></li>\n          </ul>\n          <p><strong>3/</strong></p>\n          <ul>\n            <li>Giá trị tích lũy: m2 = 60% × 234 = <strong>140,4 tỷ đồng</strong></li>\n            <li>Ta có: Δc + Δv = 140,4 và Δc / Δv = 9/1 ⇒ Δv = 140,4 / 10 = <strong>14,04 tỷ</strong>; Δc = <strong>126,36 tỷ</strong></li>\n            <li>C<sub>2019</sub> = 1.404 + 126,36 = <strong>1.530,36 tỷ đồng</strong>; V<sub>2019</sub> = 156 + 14,04 = <strong>170,04 tỷ đồng</strong></li>\n          </ul>\n        "
+    "title": "Bài 4: Tính c, c/v, chi phí sản xuất k, giá trị hàng hóa G và tích lũy năm 2019",
+    "promptHtml": "\n          <p>Trong năm 2018, một doanh nghiệp có tổng tư bản đầu tư <strong>c + v = 1.560 tỷ đồng</strong>; c1 = 40%(c + v) dùng trong <strong>16 năm</strong>; nguyên, nhiên, vật liệu gấp 5 lần tiền lương (c2 = 5v); t' = 1,5t. Năm 2019, doanh nghiệp dành 40% giá trị thặng dư cho tiêu dùng, 60% dùng để tích lũy.</p>\n          <p><strong>Yêu cầu:</strong> 1) Tính c và c/v. 2) Tính chi phí sản xuất (k) và G năm 2018. 3) Xác định c_sau và v_sau năm 2019 khi c/v không đổi.</p>\n        ",
+    "solutionHtml": "\n          <p><strong>Tóm tắt:</strong> c + v = 1.560 (tỷ đồng); c1 = 40%(c + v), thời gian sử dụng 16 năm; c2 = 5v; t' = 1,5t; phần m tiêu dùng = 40% m, phần m tích lũy = 60% m</p>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>c1 = 40% · 1.560 = <strong>624 (tỷ đồng)</strong></li>\n            <li>c + v = c1 + c2 + v = 1.560 ⇒ 624 + 5v + v = 1.560 ⇒ 6v = 936 ⇒ v = <strong>156 (tỷ đồng)</strong></li>\n            <li>c2 = 5 · 156 = <strong>780 (tỷ đồng)</strong> ⇒ <strong>c</strong> = c1 + c2 = 624 + 780 = <strong>1.404 (tỷ đồng)</strong></li>\n            <li><strong>c/v</strong> = 1.404 / 156 = <strong>9</strong> (hay 9/1)</li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>t' = 1,5t ⇒ m' = (t'/t) · 100% = 150% ⇒ m = v · m' = 156 · 150% = <strong>234 (tỷ đồng)</strong></li>\n            <li>khc1 = 624 / 16 = <strong>39 (tỷ đồng)</strong></li>\n            <li>Chi phí sản xuất: <strong>k</strong> = khc1 + c2 + v = 39 + 780 + 156 = <strong>975 (tỷ đồng)</strong></li>\n            <li>Giá trị hàng hóa: <strong>G</strong> = khc1 + c2 + v + m = 39 + 780 + 156 + 234 = <strong>1.209 (tỷ đồng)</strong></li>\n          </ul>\n          <p><strong>3/</strong></p>\n          <ul>\n            <li>Phần m dùng để tích lũy = 60% · 234 = <strong>140,4 (tỷ đồng)</strong></li>\n            <li>Ta có: Δc + Δv = 140,4 và Δc / Δv = 9 ⇒ Δv = <strong>14,04 (tỷ đồng)</strong>; Δc = <strong>126,36 (tỷ đồng)</strong></li>\n            <li><strong>c_sau (năm 2019)</strong> = c + Δc = 1.404 + 126,36 = <strong>1.530,36 (tỷ đồng)</strong></li>\n            <li><strong>v_sau (năm 2019)</strong> = v_đầu + Δv = 156 + 14,04 = <strong>170,04 (tỷ đồng)</strong></li>\n          </ul>\n        "
   },
   {
     "id": "calc_5",
     "badge": "Bài 5",
     "title": "Bài 5: Doanh nghiệp sản xuất sữa năm 2025",
-    "promptHtml": "\n          <p>Chi phí sản xuất trong năm 2025 của một doanh nghiệp sản xuất sữa là <strong>200 tỷ đồng</strong>, giá trị tư bản cố định đầu tư là <strong>800 tỷ đồng</strong>; tiền lương bằng 1/6 tư bản lưu động; t' = 1,2t; tư bản cố định dùng <strong>10 năm</strong>; giá trị thặng dư tiêu dùng năm 2025 là <strong>17 tỷ</strong>, còn lại tích lũy cho năm sau.</p>\n          <p><strong>Yêu cầu:</strong> 1) Tính tổng tư bản đầu tư và c/v. 2) Tính G năm 2025 và P'. 3) Xác định c và v năm sau khi c/v không đổi.</p>\n        ",
-    "solutionHtml": "\n          <p><strong>Tóm tắt:</strong> K = 200 tỷ; c1 = 800 tỷ (10 năm) ⇒ khc1 = 800/10 = 80 tỷ; v = (1/6)(c2 + v) ⇒ c2 = 5v; t' = 1,2t</p>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>K = khc1 + c2 + v = 200 ⇒ 80 + 5v + v = 200 ⇒ 6v = 120 ⇒ v = <strong>20 tỷ</strong>; c2 = <strong>100 tỷ</strong></li>\n            <li>c = c1 + c2 = 800 + 100 = <strong>900 tỷ đồng</strong> ⇒ Tổng tư bản đầu tư: c + v = <strong>920 tỷ đồng</strong></li>\n            <li>Cấu tạo hữu cơ: <strong>c/v = 900 / 20 = 45/1</strong></li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>t' = 1,2t ⇒ m' = 120% ⇒ m = 20 × 120% = <strong>24 tỷ đồng</strong></li>\n            <li>Tổng giá trị hàng hóa: G = K + m = 200 + 24 = <strong>224 tỷ đồng</strong></li>\n            <li>Tỷ suất lợi nhuận: P' = (24 / 920) × 100% ≈ <strong>2,61%</strong></li>\n          </ul>\n          <p><strong>3/</strong></p>\n          <ul>\n            <li>Giá trị tích lũy: m2 = m − m1 = 24 − 17 = <strong>7 tỷ đồng</strong></li>\n            <li>Ta có: Δc + Δv = 7 và Δc / Δv = 45/1 ⇒ Δv = 7 / 46 ≈ <strong>0,152 tỷ</strong>; Δc = 45 × (7/46) ≈ <strong>6,848 tỷ</strong></li>\n            <li>C<sub>mới</sub> = 900 + 6,848 = <strong>906,848 tỷ đồng</strong>; V<sub>mới</sub> = 20 + 0,152 = <strong>20,152 tỷ đồng</strong></li>\n          </ul>\n        "
+    "promptHtml": "\n          <p>Chi phí sản xuất trong năm 2025 của một doanh nghiệp sản xuất sữa là <strong>200 tỷ đồng</strong>, giá trị tư bản cố định đầu tư là <strong>800 tỷ đồng</strong>; tiền lương bằng 1/6 tư bản lưu động; t' = 1,2t; tư bản cố định dùng <strong>10 năm</strong>; giá trị thặng dư tiêu dùng năm 2025 là <strong>17 tỷ</strong>, còn lại tích lũy cho năm sau.</p>\n          <p><strong>Yêu cầu:</strong> 1) Tính tổng tư bản đầu tư (c + v) và c/v. 2) Tính G năm 2025 và p'. 3) Xác định c_sau và v_sau năm sau khi c/v không đổi.</p>\n        ",
+    "solutionHtml": "\n          <p><strong>Tóm tắt:</strong> k = 200 tỷ; c1 = 800 tỷ (10 năm); v = (1/6)(c2 + v); t' = 1,2t; phần m tiêu dùng = 17 tỷ</p>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>k = khc1 + c2 + v = 200; khc1 = 800 / 10 = <strong>80 (tỷ)</strong>; v = (1/6)(c2 + v) ⇒ c2 = 5v</li>\n            <li>⇒ c2 + v + 80 = 200 ⇒ 5v + v = 120 ⇒ v = <strong>20 (tỷ)</strong>; c2 = 120 − 20 = <strong>100 (tỷ)</strong></li>\n            <li>c = c1 + c2 = 800 + 100 = <strong>900 (tỷ)</strong> ⇒ <strong>c + v</strong> = 900 + 20 = <strong>920 (tỷ đồng)</strong></li>\n            <li><strong>c/v</strong> = 900 / 20 = <strong>45</strong> (hay 45/1)</li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>m = v · m' = 20 · (t'/t) · 100% = 20 · 120% = <strong>24 (tỷ)</strong></li>\n            <li><strong>G</strong> = khc1 + c2 + v + m = 80 + 100 + 20 + 24 = <strong>224 (tỷ đồng)</strong></li>\n            <li><strong>p'</strong> = [m / (c + v)] · 100% = (24 / 920) · 100% ≈ <strong>2,61%</strong></li>\n          </ul>\n          <p><strong>3/</strong></p>\n          <ul>\n            <li>Phần m dùng để tích lũy = 24 − 17 = <strong>7 (tỷ)</strong></li>\n            <li>Ta có: Δc + Δv = 7 và Δc / Δv = 45 ⇒ Δv ≈ <strong>0,152 (tỷ)</strong>; Δc ≈ <strong>6,848 (tỷ)</strong></li>\n            <li><strong>c_sau</strong> = c + Δc = 900 + 6,848 = <strong>906,848 (tỷ đồng)</strong></li>\n            <li><strong>v_sau</strong> = v_đầu + Δv = 20 + 0,152 = <strong>20,152 (tỷ đồng)</strong></li>\n          </ul>\n        "
   },
   {
     "id": "calc_6",
     "badge": "Bài 6 (1 điểm)",
-    "title": "Bài 6: Tính tỷ suất lợi nhuận từ thời gian lao động và cấu tạo hữu cơ",
+    "title": "Bài 6: Tính tỷ suất lợi nhuận (p') từ thời gian lao động và cấu tạo hữu cơ",
     "promptHtml": "\n          <p>Giả sử thời gian lao động thặng dư bằng <strong>1/3 thời gian lao động trong ngày</strong> và cấu tạo hữu cơ của tư bản là <strong>2,2/1</strong>. Hãy tính tỷ suất lợi nhuận bằng bao nhiêu?</p>\n        ",
-    "solutionHtml": "\n          <ul>\n            <li>Ta có: t' = (1/3)T ⇒ t = (2/3)T ⇒ m' = (t'/t) × 100% = <strong>50%</strong> ⇒ m = 0,5v</li>\n            <li>c/v = 2,2/1 ⇒ c = 2,2v</li>\n            <li><strong>P'</strong> = m / (c + v) × 100% = 0,5v / (2,2v + v) × 100% = (0,5 / 3,2) × 100% = <strong>15,625%</strong></li>\n          </ul>\n        "
+    "solutionHtml": "\n          <ul>\n            <li>Ta có: t' = (1/3)(t + t') ⇒ t = (2/3)(t + t') ⇒ m' = (t'/t) · 100% = <strong>50%</strong> ⇒ m = 0,5v</li>\n            <li>c/v = 2,2/1 ⇒ c = 2,2v</li>\n            <li><strong>p'</strong> = [m / (c + v)] · 100% = [0,5v / (2,2v + v)] · 100% = (0,5 / 3,2) · 100% = <strong>15,625%</strong></li>\n          </ul>\n        "
   },
   {
     "id": "calc_7",
     "badge": "Bài 7 (1 điểm)",
-    "title": "Bài 7: Tính cấu tạo hữu cơ từ m' và P'",
+    "title": "Bài 7: Tính cấu tạo hữu cơ (c/v) từ m' và p'",
     "promptHtml": "\n          <p>Giả sử ta có tỷ suất giá trị thặng dư của một tư bản là <strong>80%</strong>, tỷ suất lợi nhuận là <strong>20%</strong> và giá cả của hàng hóa bằng giá trị của hàng hóa. Hãy tính cấu tạo hữu cơ của tư bản này bằng bao nhiêu?</p>\n        ",
-    "solutionHtml": "\n          <ul>\n            <li>Ta có: m' = 80% ⇒ m = 0,8v</li>\n            <li>P' = m / (c + v) × 100% = 20% ⇒ 0,8v / (c + v) = 0,2 ⇒ c + v = 4v ⇒ c = 3v</li>\n            <li><strong>Cấu tạo hữu cơ: c/v = 3/1</strong></li>\n          </ul>\n        "
+    "solutionHtml": "\n          <ul>\n            <li>m' = (m/v) · 100% = 80% ⇒ m = 0,8v</li>\n            <li>p' = [m / (c + v)] · 100% = 20% ⇒ 0,8v / (c + v) = 0,2 ⇒ c + v = 4v ⇒ c = 3v</li>\n            <li><strong>c/v = 3/1</strong></li>\n          </ul>\n        "
   },
   {
     "id": "calc_8",
     "badge": "Bài 8",
     "title": "Bài 8: Doanh nghiệp tư bản A năm 2018 & 2019",
-    "promptHtml": "\n          <p>Khấu hao tư bản cố định của một doanh nghiệp A năm 2018 là <strong>30 tỷ đồng</strong> và chiếm <strong>12% chi phí sản xuất</strong>; nguyên, nhiên, vật liệu gấp <strong>4,5 lần</strong> tiền lương; t' = 2/3 T; tư bản cố định dùng <strong>16 năm</strong> (giá cả bằng giá trị).</p>\n          <p><strong>Yêu cầu:</strong> 1) Tính c + v, K và G năm 2018. 2) Tiêu dùng 24 tỷ, còn lại tích lũy cho năm 2019; tính c và v năm 2019 (c/v không đổi). 3) Năm 2019 m' = 250%, hỏi P' năm 2019 tăng thêm bao nhiêu so với năm 2018?</p>\n        ",
-    "solutionHtml": "\n          <p><strong>Tóm tắt:</strong> khc1 = 30 tỷ = 12% K; c1 dùng 16 năm; c2 = 4,5v; t' = (2/3)T</p>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>Chi phí sản xuất năm 2018: K = 30 / 12% = <strong>250 tỷ đồng</strong></li>\n            <li>c1 = khc1 × 16 = 30 × 16 = <strong>480 tỷ</strong>; K = 30 + c2 + v = 250 ⇒ c2 + v = 220 ⇒ 5,5v = 220 ⇒ v = <strong>40 tỷ</strong>; c2 = <strong>180 tỷ</strong></li>\n            <li>c = c1 + c2 = 480 + 180 = <strong>660 tỷ</strong> ⇒ <strong>Tổng tư bản sử dụng: c + v = 700 tỷ đồng</strong></li>\n            <li>t' = (2/3)T ⇒ t = (1/3)T ⇒ m' = 200% ⇒ m = 40 × 200% = <strong>80 tỷ đồng</strong></li>\n            <li>Giá trị hàng hóa năm 2018: G = K + m = 250 + 80 = <strong>330 tỷ đồng</strong></li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>Giá trị tích lũy: m2 = 80 − 24 = <strong>56 tỷ đồng</strong>; cấu tạo hữu cơ c/v = 660 / 40 = <strong>16,5/1</strong></li>\n            <li>Ta có: Δc + Δv = 56 và Δc / Δv = 16,5/1 ⇒ Δv = 56 / 17,5 = <strong>3,2 tỷ</strong>; Δc = <strong>52,8 tỷ</strong></li>\n            <li>C<sub>2019</sub> = 660 + 52,8 = <strong>712,8 tỷ đồng</strong>; V<sub>2019</sub> = 40 + 3,2 = <strong>43,2 tỷ đồng</strong></li>\n          </ul>\n          <p><strong>3/</strong></p>\n          <ul>\n            <li>P'<sub>2018</sub> = (80 / 700) × 100% ≈ <strong>11,43%</strong></li>\n            <li>Năm 2019 (m' = 250%): m<sub>2019</sub> = 250% × 43,2 = 108 tỷ ⇒ P'<sub>2019</sub> = 108 / (712,8 + 43,2) × 100% ≈ <strong>14,29%</strong></li>\n            <li>⇒ P' <strong>tăng thêm ≈ +2,86%</strong> (chính xác 20/7 %)</li>\n          </ul>\n        "
+    "promptHtml": "\n          <p>Khấu hao tư bản cố định của một doanh nghiệp A năm 2018 là <strong>30 tỷ đồng</strong> và chiếm <strong>12% chi phí sản xuất</strong>; nguyên, nhiên, vật liệu gấp <strong>4,5 lần</strong> tiền lương; t' bằng 2/3 tổng thời gian lao động; tư bản cố định dùng <strong>16 năm</strong> (giá cả bằng giá trị).</p>\n          <p><strong>Yêu cầu:</strong> 1) Tính c + v, k và G năm 2018. 2) Tiêu dùng 24 tỷ, còn lại tích lũy cho năm 2019; tính c_sau và v_sau năm 2019 (c/v không đổi). 3) Năm 2019 m' = 250%, hỏi p' năm 2019 tăng thêm bao nhiêu so với năm 2018?</p>\n        ",
+    "solutionHtml": "\n          <p><strong>Tóm tắt:</strong> khc1 = 30 tỷ = 12% k; c1 dùng 16 năm; c2 = 4,5v; t' = (2/3)(t + t')</p>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>Chi phí sản xuất năm 2018: <strong>k</strong> = 30 / 12% = <strong>250 (tỷ đồng)</strong></li>\n            <li>c1 = khc1 · 16 = 30 · 16 = <strong>480 (tỷ)</strong>; k = khc1 + c2 + v = 250 ⇒ 30 + 4,5v + v = 250 ⇒ 5,5v = 220 ⇒ v = <strong>40 (tỷ)</strong>; c2 = 4,5 · 40 = <strong>180 (tỷ)</strong></li>\n            <li>c = c1 + c2 = 480 + 180 = <strong>660 (tỷ)</strong> ⇒ <strong>c + v</strong> = 660 + 40 = <strong>700 (tỷ đồng)</strong></li>\n            <li>t' = (2/3)(t + t') ⇒ t = (1/3)(t + t') ⇒ m' = (t'/t) · 100% = 200% ⇒ m = v · m' = 40 · 200% = <strong>80 (tỷ đồng)</strong></li>\n            <li>Giá trị hàng hóa năm 2018: <strong>G</strong> = khc1 + c2 + v + m = 30 + 180 + 40 + 80 = <strong>330 (tỷ đồng)</strong></li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>Phần m dùng để tích lũy = 80 − 24 = <strong>56 (tỷ đồng)</strong>; c/v = 660 / 40 = <strong>16,5/1</strong></li>\n            <li>Ta có: Δc + Δv = 56 và Δc / Δv = 16,5/1 ⇒ Δv = 56 / 17,5 = <strong>3,2 (tỷ)</strong>; Δc = 16,5 · 3,2 = <strong>52,8 (tỷ)</strong></li>\n            <li><strong>c_sau (năm 2019)</strong> = c + Δc = 660 + 52,8 = <strong>712,8 (tỷ đồng)</strong></li>\n            <li><strong>v_sau (năm 2019)</strong> = v_đầu + Δv = 40 + 3,2 = <strong>43,2 (tỷ đồng)</strong></li>\n          </ul>\n          <p><strong>3/</strong></p>\n          <ul>\n            <li>p' (năm 2018) = (80 / 700) · 100% ≈ <strong>11,43%</strong></li>\n            <li>Năm 2019 (m' = 250%): m (năm 2019) = 250% · 43,2 = 108 tỷ ⇒ p' (năm 2019) = [108 / (712,8 + 43,2)] · 100% ≈ <strong>14,29%</strong></li>\n            <li>⇒ p' năm 2019 <strong>tăng thêm ≈ 2,86%</strong> (chính xác 20/7 %) so với năm 2018</li>\n          </ul>\n        "
   },
   {
     "id": "calc_9",
     "badge": "Đề kỳ hè 2025-2026 · Đề 01 (3 điểm)",
-    "title": "Bài 9 (Đề kỳ hè 01): Tổng tư bản, K, giá trị đơn vị hàng hóa và tích lũy năm 2021",
-    "promptHtml": "\n          <p>Tổng số tư bản lưu động của một doanh nghiệp sử dụng trong năm 2020 là <strong>1.750 tỷ đồng</strong>, trong đó giá trị nguyên, nhiên, vật liệu gấp <strong>6 lần</strong> tiền lương; t' = 1,6t; cấu tạo hữu cơ là <strong>33/1</strong>; tư bản cố định dùng <strong>15 năm</strong> (giá cả bằng giá trị).</p>\n          <p><strong>Yêu cầu:</strong> 1) Tính tổng giá trị tư bản sử dụng và chi phí sản xuất năm 2020. 2) Tính giá trị 1 đơn vị hàng hóa nếu năng suất là 4.000.000 sp/năm. 3) Tiêu dùng 179 tỷ, còn lại tích lũy cho năm 2021; xác định c và v năm 2021 khi c/v không đổi.</p>\n        ",
-    "solutionHtml": "\n          <p><strong>Tóm tắt:</strong> c2 + v = 1.750 tỷ; c2 = 6v; t' = 1,6t; c/v = 33/1; c1 dùng 15 năm</p>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>c2 + v = 1.750 và c2 = 6v ⇒ v = 1.750 / 7 = <strong>250 tỷ</strong>; c2 = <strong>1.500 tỷ</strong></li>\n            <li>c/v = 33/1 ⇒ c = 250 × 33 = <strong>8.250 tỷ</strong> ⇒ <strong>Tổng tư bản sử dụng: C + V = 8.500 tỷ đồng</strong></li>\n            <li>c1 = c − c2 = 8.250 − 1.500 = 6.750 tỷ ⇒ khc1 = 6.750 / 15 = <strong>450 tỷ đồng</strong></li>\n            <li><strong>Chi phí sản xuất năm 2020:</strong> K = khc1 + c2 + v = 450 + 1.500 + 250 = <strong>2.200 tỷ đồng</strong></li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>t' = 1,6t ⇒ m' = 160% ⇒ m = 250 × 160% = <strong>400 tỷ đồng</strong></li>\n            <li>Tổng giá trị hàng hóa: G = khc1 + c2 + v + m = 2.200 + 400 = <strong>2.600 tỷ đồng</strong></li>\n            <li><strong>Giá trị 1 đơn vị hàng hóa:</strong> 2.600 tỷ / 4.000.000 sp = <strong>650.000 đồng/sp</strong></li>\n          </ul>\n          <p><strong>3/</strong></p>\n          <ul>\n            <li>Giá trị tích lũy: m2 = 400 − 179 = <strong>221 tỷ đồng</strong></li>\n            <li>Δc = (221 / 34) × 33 = <strong>214,5 tỷ</strong>; Δv = 221 / 34 = <strong>6,5 tỷ</strong></li>\n            <li><strong>C<sub>2021</sub></strong> = 8.250 + 214,5 = <strong>8.464,5 tỷ đồng</strong>; <strong>V<sub>2021</sub></strong> = 250 + 6,5 = <strong>256,5 tỷ đồng</strong></li>\n          </ul>\n        "
+    "title": "Bài 9 (Đề kỳ hè 01): Tổng tư bản, k, giá trị đơn vị hàng hóa và tích lũy năm 2021",
+    "promptHtml": "\n          <p>Tổng số tư bản lưu động của một doanh nghiệp sử dụng trong năm 2020 là <strong>1.750 tỷ đồng</strong>, trong đó giá trị nguyên, nhiên, vật liệu gấp <strong>6 lần</strong> tiền lương; t' = 1,6t; cấu tạo hữu cơ là <strong>33/1</strong>; tư bản cố định dùng <strong>15 năm</strong> (giá cả bằng giá trị).</p>\n          <p><strong>Yêu cầu:</strong> 1) Tính tổng giá trị tư bản sử dụng (c + v) và chi phí sản xuất (k) năm 2020. 2) Tính giá trị 1 đơn vị hàng hóa nếu năng suất là 4.000.000 sp/năm. 3) Tiêu dùng 179 tỷ, còn lại tích lũy cho năm 2021; xác định c_sau và v_sau năm 2021 khi c/v không đổi.</p>\n        ",
+    "solutionHtml": "\n          <p><strong>Tóm tắt:</strong> c2 + v = 1.750 tỷ; c2 = 6v; t' = 1,6t; c/v = 33/1; c1 dùng 15 năm</p>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>c2 + v = 1.750 và c2 = 6v ⇒ v = 1.750 / 7 = <strong>250 (tỷ)</strong>; c2 = <strong>1.500 (tỷ)</strong></li>\n            <li>c/v = 33/1 ⇒ c = 250 · 33 = <strong>8.250 (tỷ)</strong> ⇒ <strong>c + v = 8.500 (tỷ đồng)</strong></li>\n            <li>c1 = c − c2 = 8.250 − 1.500 = 6.750 tỷ ⇒ khc1 = 6.750 / 15 = <strong>450 (tỷ đồng)</strong></li>\n            <li>Chi phí sản xuất năm 2020: <strong>k</strong> = khc1 + c2 + v = 450 + 1.500 + 250 = <strong>2.200 (tỷ đồng)</strong></li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>t' = 1,6t ⇒ m' = (t'/t) · 100% = 160% ⇒ m = v · m' = 250 · 160% = <strong>400 (tỷ đồng)</strong></li>\n            <li>Tổng giá trị hàng hóa: G = khc1 + c2 + v + m = 450 + 1.500 + 250 + 400 = <strong>2.600 (tỷ đồng)</strong></li>\n            <li>Giá trị 1 đơn vị hàng hóa = 2.600 tỷ / 4.000.000 sp = <strong>650.000 đồng/sản phẩm</strong></li>\n          </ul>\n          <p><strong>3/</strong></p>\n          <ul>\n            <li>Phần m dùng để tích lũy = 400 − 179 = <strong>221 (tỷ đồng)</strong></li>\n            <li>Δc = (221 / 34) · 33 = <strong>214,5 (tỷ)</strong>; Δv = 221 / 34 = <strong>6,5 (tỷ)</strong></li>\n            <li><strong>c_sau (năm 2021)</strong> = c + Δc = 8.250 + 214,5 = <strong>8.464,5 (tỷ đồng)</strong></li>\n            <li><strong>v_sau (năm 2021)</strong> = v_đầu + Δv = 250 + 6,5 = <strong>256,5 (tỷ đồng)</strong></li>\n          </ul>\n        "
   }
 ];

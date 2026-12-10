@@ -584,7 +584,26 @@
   // ==================== CALCULATION ESSAY PROBLEMS ====================
   let allCalcRevealed = false;
 
+  function renderFormulas() {
+    const grid = $('formulasGrid');
+    if (!grid || grid.children.length > 0) return;
+    FORMULAS.forEach((f) => {
+      const item = document.createElement('div');
+      item.className = 'formula-item';
+      item.innerHTML = `
+        <div class="formula-head">
+          <span class="formula-num">${f.num}</span>
+          <span class="formula-name">${f.name}</span>
+        </div>
+        <div class="formula-eq">${f.formula}</div>
+        ${f.note ? `<div class="formula-note">${f.note}</div>` : ''}
+      `;
+      grid.appendChild(item);
+    });
+  }
+
   function renderCalcProblems() {
+    renderFormulas();
     const list = $('calcProblemsList');
     if (!list) return;
     $('calcTotalCount').textContent = CALC_PROBLEMS.length;
