@@ -1,13 +1,15 @@
 # Ôn tập Kinh tế chính trị Mác - Lênin (DUT)
 
-Ứng dụng web ôn tập trắc nghiệm **Đúng / Sai** cuối kỳ môn **Kinh tế chính trị Mác - Lênin** dành cho sinh viên **Trường Đại học Bách khoa - Đại học Đà Nẵng (DUT)**, tổng hợp từ bộ **190 câu bài tập của cô Nguyễn Thị Kiều Trinh** và **6 đề thi mẫu cuối kỳ các năm tại DUT**.
+Ứng dụng web ôn tập trắc nghiệm **Đúng / Sai** và **Tự luận tính toán** cuối kỳ môn **Kinh tế chính trị Mác - Lênin** dành cho sinh viên **Trường Đại học Bách khoa - Đại học Đà Nẵng (DUT)**, tổng hợp từ bộ **190 câu bài tập của cô Nguyễn Thị Kiều Trinh**, **6 đề thi mẫu cuối kỳ các năm tại DUT** và **9 bài tập tự luận tính toán**.
+
+👉 **Truy cập trực tiếp tại:** https://chip-07.github.io/Kinh-te-chinh-tri-DUT/
 
 ## Tính năng chính
 
 1. **Ôn tập 190 câu Đúng / Sai (tách biệt với đề thi thử)**:
    - Chọn **ôn theo từng chương** (Chương 1 đến Chương 6) hoặc **ôn tổng hợp cả 190 câu** (theo thứ tự hoặc xáo trộn ngẫu nhiên).
    - Giao diện chỉ gồm **2 đáp án: ĐÚNG hoặc SAI**.
-   - **Giải thích chi tiết ngay sau khi chọn**, hiển thị đầy đủ cả khi bạn trả lời đúng lẫn khi trả lời sai.
+   - **Giải thích chi tiết ngay sau khi chọn**, hiển thị đầy đủ cả khi bạn trả lời đúng lẫn khi trả lời sai (kèm bảng tổng hợp các nhân tố ảnh hưởng đến lượng giá trị hàng hóa `G` ở các câu liên quan).
    - Tự động lưu tiến độ học trên trình duyệt (`localStorage`), hỗ trợ chế độ **ôn lại các câu làm sai**.
    - Hỗ trợ phím tắt: `1` hoặc `D` (Đúng), `2` hoặc `S` (Sai), `←` / `→` hoặc `Enter` (chuyển câu).
 
@@ -17,20 +19,9 @@
    - Nộp bài để xem **điểm quy đổi thang 10** và **giải thích chi tiết cho toàn bộ 7 câu**.
    - Hỗ trợ thêm chế độ **Thi thử ngẫu nhiên (14 câu)** từ ngân hàng 190 câu.
 
-3. **Giao diện thân thiện**:
+3. **Tự luận tính toán (9 bài & 19 công thức chuẩn)**:
+   - Tổng hợp **19 công thức & ký hiệu chuẩn** để tra cứu nhanh.
+   - Gồm **9 bài tập tự luận tính toán** (có nút ẩn/hiện đáp án & lời giải chi tiết từng bước cho từng bài).
+
+4. **Giao diện thân thiện**:
    - Hỗ trợ **Dark Mode / Light Mode**, tương thích tốt trên điện thoại và máy tính.
-
-## Cách đưa lên GitHub Pages để chia sẻ
-
-1. Tạo một repository mới trên GitHub (ví dụ: `on-tap-ktct-dut`).
-2. Chạy các lệnh sau trong thư mục dự án:
-   ```bash
-   git init
-   git add index.html styles.css app.js data.js README.md .gitignore
-   git commit -m "Initial commit: Web on tap KTCT Mac-Lenin DUT"
-   git branch -M main
-   git remote add origin https://github.com/<ten-tai-khoan>/<ten-repo>.git
-   git push -u origin main
-   ```
-3. Vào **Settings → Pages** trên GitHub repo → ở mục **Source**, chọn **Deploy from a branch** → chọn nhánh `main` và thư mục `/ (root)` → nhấn **Save**.
-4. Sau 1–2 phút, trang web sẽ hoạt động tại `https://<ten-tai-khoan>.github.io/<ten-repo>/`.
