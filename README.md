@@ -17,7 +17,7 @@
    - Gồm **6 đề thi mẫu các năm** tại Trường ĐH Bách khoa - ĐH Đà Nẵng (mỗi đề 7 câu Đúng/Sai, Đề kỳ hè 2025-2026 - Đề 01 có kèm phần xem tham khảo câu tính toán trong đề gốc).
    - Có **đồng hồ đếm ngược 15 phút**, đánh dấu câu phân vân, phiếu trả lời nhanh.
    - Nộp bài để xem **điểm quy đổi thang 10** và **giải thích chi tiết cho toàn bộ 7 câu**.
-   - Hỗ trợ thêm chế độ **Thi thử ngẫu nhiên (14 câu)** từ ngân hàng 190 câu.
+   - Hỗ trợ thêm chế độ **Thi thử ngẫu nhiên (7 câu)** rút theo tỷ lệ số câu từng chương trên 190 câu, chấm thang điểm 3–10 (mặc định 3đ tự luận + 7đ Đúng/Sai).
 
 3. **Tự luận tính toán (9 bài & 19 công thức chuẩn)**:
    - Tổng hợp **19 công thức & ký hiệu chuẩn** để tra cứu nhanh.

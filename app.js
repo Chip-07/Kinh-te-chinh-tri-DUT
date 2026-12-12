@@ -619,7 +619,7 @@
 
     const total = questions.length;
     const wrongCount = total - correctCount;
-    const score10 = !exam.isRandom
+    const score10 = total === 7
       ? Math.max(3, Math.min(10, 10 - wrongCount)).toFixed(1)
       : ((correctCount / total) * 10).toFixed(1);
     const usedSec = Math.max(0, totalSeconds - secondsLeft);
@@ -637,7 +637,7 @@
 
     $('resultScore10').textContent = score10;
     $('resultExamName').textContent = exam.title;
-    $('resultScoreNote').textContent = !exam.isRandom
+    $('resultScoreNote').textContent = total === 7
       ? `Đã cộng sẵn 3 điểm tự luận tính toán + ${correctCount} điểm Đúng/Sai (sai ${wrongCount} câu bị trừ ${wrongCount} điểm · min 3, max 10).`
       : `Quy đổi thang điểm 10 cho đề thi thử ngẫu nhiên ${total} câu.`;
     $('resultCorrectCount').textContent = `${correctCount}/${total}`;
@@ -837,15 +837,52 @@
       }
     });
 
-    // Exam Home
-    $('startRandomExamBtn').addEventListener('click', () => {
-      const randomQs = shuffleArray(ALL_QUESTIONS).slice(0, 14).map((q, idx) => ({
+    // Exam Home: Random 7-question exam proportional to chapter weights out of 190
+    function createProportionalRandomQuestions(targetTotal = 7) {
+      const totalBank = ALL_QUESTIONS.length;
+      const allocations = CHAPTERS.map((ch) => {
+        const exact = targetTotal * (ch.questions.length / totalBank);
+        const base = Math.floor(exact);
+        return { ch, count: base, remainder: exact - base };
+      });
+
+      let remaining = targetTotal - allocations.reduce((s, a) => s + a.count, 0);
+      const pool = allocations.filter((a) => a.remainder > 0 && a.count < a.ch.questions.length);
+
+      while (remaining > 0 && pool.length > 0) {
+        const weightSum = pool.reduce((s, a) => s + a.remainder, 0);
+        let r = Math.random() * weightSum;
+        let pickedIdx = pool.length - 1;
+        for (let i = 0; i < pool.length; i++) {
+          r -= pool[i].remainder;
+          if (r <= 0) {
+            pickedIdx = i;
+            break;
+          }
+        }
+        pool[pickedIdx].count += 1;
+        pool.splice(pickedIdx, 1);
+        remaining -= 1;
+      }
+
+      const selected = [];
+      allocations.forEach((a) => {
+        if (a.count > 0) {
+          selected.push(...shuffleArray(a.ch.questions).slice(0, a.count));
+        }
+      });
+
+      return shuffleArray(selected).map((q, idx) => ({
         ...q,
         num: idx + 1
       }));
+    }
+
+    $('startRandomExamBtn').addEventListener('click', () => {
+      const randomQs = createProportionalRandomQuestions(7);
       startExam({
-        id: 'random_14',
-        title: 'Đề thi thử ngẫu nhiên (14 câu từ 190 câu)',
+        id: 'random_7',
+        title: 'Đề thi thử ngẫu nhiên (7 câu theo tỷ lệ từng chương)',
         durationMinutes: 15,
         isRandom: true,
         questions: randomQs
