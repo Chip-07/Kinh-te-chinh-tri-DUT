@@ -460,8 +460,9 @@
 
     MOCK_EXAMS.forEach((exam) => {
       const best = examBestScores[exam.id];
+      const bestScore10 = best ? Math.max(3, Math.min(10, 3 + best.bestCorrect)) : 0;
       const bestText = best
-        ? `Điểm cao nhất: ${best.bestCorrect}/${best.total} (${((best.bestCorrect / best.total) * 10).toFixed(1)}đ)`
+        ? `Điểm cao nhất: ${bestScore10}/10đ (Đúng ${best.bestCorrect}/${best.total} câu Đ/S + 3đ tự luận)`
         : 'Chưa làm lần nào';
 
       const card = document.createElement('div');
@@ -617,7 +618,10 @@
     });
 
     const total = questions.length;
-    const score10 = ((correctCount / total) * 10).toFixed(1);
+    const wrongCount = total - correctCount;
+    const score10 = !exam.isRandom
+      ? Math.max(3, Math.min(10, 10 - wrongCount)).toFixed(1)
+      : ((correctCount / total) * 10).toFixed(1);
     const usedSec = Math.max(0, totalSeconds - secondsLeft);
     const usedMin = String(Math.floor(usedSec / 60)).padStart(2, '0');
     const usedS = String(usedSec % 60).padStart(2, '0');
@@ -633,8 +637,11 @@
 
     $('resultScore10').textContent = score10;
     $('resultExamName').textContent = exam.title;
+    $('resultScoreNote').textContent = !exam.isRandom
+      ? `Đã cộng sẵn 3 điểm tự luận tính toán + ${correctCount} điểm Đúng/Sai (sai ${wrongCount} câu bị trừ ${wrongCount} điểm · min 3, max 10).`
+      : `Quy đổi thang điểm 10 cho đề thi thử ngẫu nhiên ${total} câu.`;
     $('resultCorrectCount').textContent = `${correctCount}/${total}`;
-    $('resultWrongCount').textContent = total - correctCount;
+    $('resultWrongCount').textContent = wrongCount;
     $('resultTimeUsed').textContent = `${usedMin}:${usedS}`;
 
     if (correctCount === total) {
@@ -750,8 +757,10 @@
   function bindEvents() {
     $('brandHome').addEventListener('click', () => switchMainMode('practice'));
     $('navPractice').addEventListener('click', () => switchMainMode('practice'));
-    $('navExam').addEventListener('click', () => switchMainMode('exam'));
     $('navCalc').addEventListener('click', () => switchMainMode('calc'));
+    $('navExam').addEventListener('click', () => switchMainMode('exam'));
+    $('homeGoCalc').addEventListener('click', () => switchMainMode('calc'));
+    $('homeGoExam').addEventListener('click', () => switchMainMode('exam'));
 
     $('toggleAllCalcBtn').addEventListener('click', () => {
       allCalcRevealed = !allCalcRevealed;

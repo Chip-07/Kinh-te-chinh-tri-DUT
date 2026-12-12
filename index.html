@@ -17,7 +17,7 @@
         <div class="brand-badge">DUT</div>
         <div class="brand-text">
           <h1>Kinh tế chính trị Mác - Lênin</h1>
-          <p>190 câu Đúng/Sai · 6 Đề thi thử · 9 bài Tự luận tính toán</p>
+          <p>190 câu Đúng/Sai · 9 bài Tự luận tính toán · 6 Đề thi thử</p>
         </div>
       </div>
 
@@ -26,13 +26,13 @@
           <span class="nav-icon">📚</span>
           <span>Ôn tập (190 câu)</span>
         </button>
-        <button class="nav-btn" data-mode="exam" id="navExam">
-          <span class="nav-icon">📝</span>
-          <span>Thi thử (6 Đề DUT)</span>
-        </button>
         <button class="nav-btn" data-mode="calc" id="navCalc">
           <span class="nav-icon">🧮</span>
           <span>Tự luận tính toán (9 bài)</span>
+        </button>
+        <button class="nav-btn" data-mode="exam" id="navExam">
+          <span class="nav-icon">📝</span>
+          <span>Thi thử (6 Đề DUT)</span>
         </button>
       </nav>
 
@@ -72,6 +72,26 @@
             <span class="stat-label">Tỷ lệ đúng</span>
           </div>
         </div>
+      </div>
+
+      <div class="home-shortcuts" aria-label="Các phần học khác">
+        <button class="shortcut-card" id="homeGoCalc" type="button">
+          <div class="shortcut-icon">🧮</div>
+          <div class="shortcut-body">
+            <div class="shortcut-title">Phần Tự luận tính toán (9 bài &amp; 19 công thức)</div>
+            <div class="shortcut-desc">Bài tập thầy Văn Công Vũ &amp; Đề kỳ hè 01 · Có nút hiện đáp án chi tiết</div>
+          </div>
+          <span class="shortcut-arrow">Mở →</span>
+        </button>
+
+        <button class="shortcut-card" id="homeGoExam" type="button">
+          <div class="shortcut-icon">📝</div>
+          <div class="shortcut-body">
+            <div class="shortcut-title">Thi thử cuối kỳ (6 Đề mẫu DUT)</div>
+            <div class="shortcut-desc">Đồng hồ 15 phút · Chấm thang 10 (mặc định 3đ tự luận + 7đ Đúng/Sai)</div>
+          </div>
+          <span class="shortcut-arrow">Thi ngay →</span>
+        </button>
       </div>
 
       <div class="quick-actions">
@@ -192,7 +212,7 @@
           <h2>Thi thử cuối kỳ Kinh tế chính trị Mác - Lênin</h2>
           <p>
             Bao gồm <strong>6 đề thi mẫu các năm</strong> tại Trường ĐH Bách khoa - ĐH Đà Nẵng (mỗi đề gồm 7 câu trắc nghiệm Đúng/Sai).
-            Khi nộp bài sẽ chấm điểm và hiển thị giải thích chi tiết cho toàn bộ các câu.
+            Thang điểm <strong>3 – 10</strong>: mặc định cộng sẵn <strong>3 điểm</strong> phần tự luận tính toán, mỗi câu Đúng/Sai trả lời sai trừ <strong>1 điểm</strong>.
           </p>
         </div>
         <div class="stats-grid">
@@ -201,8 +221,8 @@
             <span class="stat-label">Đề thi mẫu</span>
           </div>
           <div class="stat-box">
-            <span class="stat-value">7 câu</span>
-            <span class="stat-label">Mỗi đề</span>
+            <span class="stat-value">3–10đ</span>
+            <span class="stat-label">Thang điểm</span>
           </div>
           <div class="stat-box">
             <span class="stat-value">15 phút</span>
@@ -306,6 +326,7 @@
         <div class="result-details">
           <span class="pill pill-blue" id="resultExamName">Đề thi</span>
           <h2 id="resultHeadline">Kết quả bài thi thử</h2>
+          <p class="result-score-note" id="resultScoreNote"></p>
           <div class="result-metrics">
             <span>✅ Đúng: <strong id="resultCorrectCount">0/7</strong></span>
             <span>❌ Sai: <strong id="resultWrongCount">0</strong></span>
