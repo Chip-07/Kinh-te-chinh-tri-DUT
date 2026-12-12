@@ -1284,7 +1284,7 @@ const CHAPTERS = [
         "num": 5,
         "question": "Xanh - đi - ca là dạng tổ chức độc quyền mà chỉ kiểm soát giá bán hàng mà thôi.",
         "answer": false,
-        "explanation": "Vì theo bảng, Syndicate (Xanh-đi-ca) độc quyền toàn bộ khâu lưu thông (các xí nghiệp mất độc lập về lưu thông), không chỉ kiểm soát giá bán hàng.",
+        "explanation": "Vì Xanh-đi-ca (Syndicate) kiểm soát toàn bộ khâu lưu thông (mua nguyên liệu và bán hàng hóa do ban quản trị chung đảm nhận), không chỉ kiểm soát giá bán hàng.",
         "showMonopolyTable": true
       },
       {
@@ -1293,7 +1293,7 @@ const CHAPTERS = [
         "num": 6,
         "question": "Xanh - đi - ca và Tờ - rớt giống nhau ở chỗ các thành viên trong tổ chức được tự quyết sản xuất.",
         "answer": false,
-        "explanation": "Vì theo bảng, ở Syndicate (Xanh-đi-ca) các xí nghiệp độc lập về sản xuất, còn ở Trust (Tờ-rớt) các xí nghiệp mất độc lập cả về sản xuất và lưu thông.",
+        "explanation": "Vì chỉ có Xanh-đi-ca (Syndicate) các xí nghiệp thành viên vẫn được tự quyết về sản xuất; còn ở Tờ-rớt (Trust) các xí nghiệp mất độc lập cả về sản xuất lẫn lưu thông.",
         "showMonopolyTable": true
       },
       {
@@ -1302,7 +1302,7 @@ const CHAPTERS = [
         "num": 7,
         "question": "Các - ten và Xanh - đi - ca giống nhau ở chỗ đều độc quyền lưu thông.",
         "answer": false,
-        "explanation": "Vì theo bảng, chỉ có Syndicate (Xanh-đi-ca) mới độc quyền lưu thông (xí nghiệp mất độc lập về lưu thông); còn ở Cartel (Các-ten) các xí nghiệp vẫn độc lập/tự do về sản xuất và lưu thông (mức độ độc quyền không cao về SX và LT).",
+        "explanation": "Vì chỉ có Xanh-đi-ca (Syndicate) độc quyền hoàn toàn khâu lưu thông; còn ở Các-ten (Cartel) các xí nghiệp chỉ thỏa thuận về giá cả, sản lượng, thị trường... nhưng vẫn giữ độc lập về cả sản xuất và lưu thông.",
         "showMonopolyTable": true
       },
       {
@@ -1311,7 +1311,7 @@ const CHAPTERS = [
         "num": 8,
         "question": "Tất cả các tổ chức độc quyền giống nhau ở chỗ đều kiểm soát sản xuất.",
         "answer": false,
-        "explanation": "Vì theo bảng, ở Cartel (Các-ten) và Syndicate (Xanh-đi-ca) các xí nghiệp vẫn độc lập về sản xuất; chỉ có Trust (Tờ-rớt) và Consortium (Công-xooc-xi-om) mới độc quyền cả sản xuất và lưu thông.",
+        "explanation": "Vì ở Các-ten (Cartel) và Xanh-đi-ca (Syndicate), các xí nghiệp thành viên vẫn giữ độc lập về sản xuất; chỉ có Tờ-rớt (Trust) và Công-xooc-xi-om (Consortium) mới kiểm soát cả sản xuất và lưu thông.",
         "showMonopolyTable": true
       },
       {
@@ -1320,7 +1320,7 @@ const CHAPTERS = [
         "num": 9,
         "question": "Tất cả các tổ chức độc quyền giống nhau ở chỗ đều kiểm soát lưu thông.",
         "answer": false,
-        "explanation": "Vì theo bảng, ở Cartel (Các-ten) các xí nghiệp tham gia vẫn độc lập/tự do về sản xuất và lưu thông (mức độ độc quyền không cao về SX và LT), không kiểm soát hoàn toàn lưu thông như Syndicate, Trust và Consortium.",
+        "explanation": "Vì ở hình thức Các-ten (Cartel), các xí nghiệp tham gia chỉ ký hiệp nghị thỏa thuận về giá cả, sản lượng, thị trường... nhưng vẫn giữ độc lập về sản xuất và lưu thông, không bị kiểm soát hoàn toàn khâu lưu thông như Xanh-đi-ca, Tờ-rớt hay Công-xooc-xi-om.",
         "showMonopolyTable": true
       },
       {
@@ -1823,7 +1823,7 @@ const MOCK_EXAMS = [
         "num": 7,
         "question": "Trong chủ nghĩa tư bản độc quyền, các xí nghiệp khi tham gia tổ chức độc quyền Cartel và Trust có điểm giống nhau là đều độc lập về lưu thông hàng hóa.",
         "answer": false,
-        "explanation": "Vì theo bảng, ở Cartel (Các-ten) các xí nghiệp tham gia độc lập/tự do về sản xuất và lưu thông, còn ở Trust (Tờ-rớt) các xí nghiệp mất độc lập cả về sản xuất và lưu thông nên không giống nhau.",
+        "explanation": "Vì ở Các-ten (Cartel) các xí nghiệp tham gia vẫn giữ độc lập về sản xuất và lưu thông, còn ở Tờ-rớt (Trust) các xí nghiệp mất độc lập cả về sản xuất và lưu thông nên hai hình thức này không giống nhau ở điểm này.",
         "showMonopolyTable": true
       }
     ]
