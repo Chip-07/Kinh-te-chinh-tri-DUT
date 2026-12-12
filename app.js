@@ -467,11 +467,12 @@
 
       const card = document.createElement('div');
       card.className = 'exam-card';
+      const essayTag = exam.calcEssay ? ' + Tự luận 3đ' : '';
       card.innerHTML = `
         <div>
           <div class="exam-top">
             <span class="pill pill-blue">${exam.semester}</span>
-            <span class="exam-badge">${exam.questions.length} câu · ${exam.durationMinutes} phút</span>
+            <span class="exam-badge">${exam.questions.length} câu Đ/S${essayTag} · ${exam.durationMinutes} phút</span>
           </div>
           <h4 style="margin-top: 10px;">${exam.title}</h4>
           <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">${bestText}</p>
@@ -505,11 +506,12 @@
     };
 
     $('examTitle').textContent = exam.title;
-    if (exam.calculationNote) {
-      $('examCalcNote').classList.remove('hidden');
-      $('examCalcNoteText').textContent = exam.calculationNote;
+    if (exam.calcEssay) {
+      $('examEssayCard').classList.remove('hidden');
+      $('examEssayTitle').textContent = exam.calcEssay.title;
+      $('examEssayPrompt').innerHTML = exam.calcEssay.promptHtml;
     } else {
-      $('examCalcNote').classList.add('hidden');
+      $('examEssayCard').classList.add('hidden');
     }
 
     showView('examQuiz');
@@ -652,11 +654,18 @@
       $('resultHeadline').textContent = 'Cần ôn tập kỹ hơn ở các câu sai bên dưới!';
     }
 
-    if (exam.calculationNote) {
-      $('resultCalcNote').classList.remove('hidden');
-      $('resultCalcNoteText').textContent = exam.calculationNote;
+    if (exam.calcEssay) {
+      $('resultEssayCard').classList.remove('hidden');
+      $('resultEssayTitle').textContent = exam.calcEssay.title;
+      $('resultEssayPrompt').innerHTML = exam.calcEssay.promptHtml;
+      $('resultEssaySolutionBody').innerHTML = exam.calcEssay.solutionHtml;
+      $('resultEssaySolutionBox').classList.add('hidden');
+      const toggleBtn = $('resultEssayToggleBtn');
+      toggleBtn.textContent = '👁️ Hiện đáp án & Lời giải';
+      toggleBtn.classList.add('btn-primary');
+      toggleBtn.classList.remove('btn-outline');
     } else {
-      $('resultCalcNote').classList.add('hidden');
+      $('resultEssayCard').classList.add('hidden');
     }
 
     const reviewList = $('examReviewList');
@@ -938,6 +947,14 @@
     $('backToExamListBtn').addEventListener('click', () => {
       renderExamHome();
       showView('examHome');
+    });
+    $('resultEssayToggleBtn').addEventListener('click', () => {
+      const box = $('resultEssaySolutionBox');
+      const btn = $('resultEssayToggleBtn');
+      const isHidden = box.classList.toggle('hidden');
+      btn.textContent = isHidden ? '👁️ Hiện đáp án & Lời giải' : '🙈 Ẩn đáp án';
+      btn.classList.toggle('btn-primary', isHidden);
+      btn.classList.toggle('btn-outline', !isHidden);
     });
 
     // Keyboard shortcuts

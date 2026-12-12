@@ -17,7 +17,7 @@
         <div class="brand-badge">DUT</div>
         <div class="brand-text">
           <h1>Kinh tế chính trị Mác - Lênin</h1>
-          <p>190 câu Đúng/Sai · 9 bài Tự luận tính toán · 7 Đề thi thử</p>
+          <p>190 câu Đúng/Sai · 8 bài Tự luận tính toán · 7 Đề thi thử</p>
         </div>
       </div>
 
@@ -28,7 +28,7 @@
         </button>
         <button class="nav-btn" data-mode="calc" id="navCalc">
           <span class="nav-icon">🧮</span>
-          <span>Tự luận tính toán (9 bài)</span>
+          <span>Tự luận tính toán (8 bài)</span>
         </button>
         <button class="nav-btn" data-mode="exam" id="navExam">
           <span class="nav-icon">📝</span>
@@ -78,8 +78,8 @@
         <button class="shortcut-card" id="homeGoCalc" type="button">
           <div class="shortcut-icon">🧮</div>
           <div class="shortcut-body">
-            <div class="shortcut-title">Phần Tự luận tính toán (9 bài &amp; 19 công thức)</div>
-            <div class="shortcut-desc">Bài tập thầy Văn Công Vũ &amp; Đề kỳ hè 01 · Có nút hiện đáp án chi tiết</div>
+            <div class="shortcut-title">Phần Tự luận tính toán (8 bài &amp; 19 công thức)</div>
+            <div class="shortcut-desc">Bài tập thầy Văn Công Vũ · Có nút hiện đáp án chi tiết</div>
           </div>
           <span class="shortcut-arrow">Mở →</span>
         </button>
@@ -290,11 +290,12 @@
             </div>
           </div>
 
-          <div class="calc-note hidden" id="examCalcNote">
-            <details>
-              <summary>📐 Xem thêm Câu tính toán tham khảo trong đề gốc</summary>
-              <p id="examCalcNoteText"></p>
-            </details>
+          <div class="calc-card hidden" id="examEssayCard" style="margin-top: 16px;">
+            <div class="calc-card-header">
+              <span class="pill pill-blue">Phần Tự luận tính toán · 3 điểm (Mặc định cộng đủ 3đ khi chấm)</span>
+              <h4 id="examEssayTitle">Câu 2 (3 điểm) – Phần Tự luận tính toán</h4>
+            </div>
+            <div class="calc-prompt" id="examEssayPrompt"></div>
           </div>
         </div>
 
@@ -339,15 +340,23 @@
         </div>
       </div>
 
-      <div class="calc-note hidden" id="resultCalcNote">
-        <details>
-          <summary>📐 Câu tính toán tham khảo trong đề gốc</summary>
-          <p id="resultCalcNoteText"></p>
-        </details>
+      <div class="calc-card hidden" id="resultEssayCard" style="margin-bottom: 22px;">
+        <div class="calc-card-header">
+          <span class="pill pill-blue">Phần Tự luận tính toán · 3 điểm</span>
+          <h4 id="resultEssayTitle">Câu 2 (3 điểm) – Phần Tự luận tính toán</h4>
+        </div>
+        <div class="calc-prompt" id="resultEssayPrompt"></div>
+        <div class="calc-actions">
+          <button class="btn btn-primary btn-sm" id="resultEssayToggleBtn" type="button">👁️ Hiện đáp án &amp; Lời giải</button>
+        </div>
+        <div class="calc-solution hidden" id="resultEssaySolutionBox">
+          <div class="calc-solution-title">✅ Đáp án &amp; Lời giải chi tiết</div>
+          <div class="calc-solution-body" id="resultEssaySolutionBody"></div>
+        </div>
       </div>
 
       <div class="section-header">
-        <h3>Chi tiết đáp án &amp; Giải thích</h3>
+        <h3>Chi tiết đáp án &amp; Giải thích (Trắc nghiệm Đúng / Sai)</h3>
         <span class="section-sub">Xem lại giải thích cho tất cả các câu trong đề</span>
       </div>
 
@@ -359,15 +368,15 @@
       <div class="hero-card">
         <div class="hero-info">
           <span class="pill pill-blue">Phần tự luận tính toán · DUT</span>
-          <h2>Tổng hợp 9 bài tập Tự luận tính toán</h2>
+          <h2>Tổng hợp 8 bài tập Tự luận tính toán</h2>
           <p>
-            Các bài tập tính toán của thầy <strong>Văn Công Vũ</strong> (Bài 1–8) cùng câu tính toán từ <strong>Đề kỳ hè 2025-2026 (Đề 01)</strong>.
+            Các bài tập tính toán điển hình của thầy <strong>Văn Công Vũ</strong> (Bài 1–8).
             Tự giải trước rồi bấm <strong>Hiện đáp án &amp; Lời giải</strong> ở từng bài để đối chiếu từng bước.
           </p>
         </div>
         <div class="stats-grid">
           <div class="stat-box">
-            <span class="stat-value" id="calcTotalCount">9</span>
+            <span class="stat-value" id="calcTotalCount">8</span>
             <span class="stat-label">Bài tập</span>
           </div>
           <div class="stat-box" style="display: flex; align-items: center;">
