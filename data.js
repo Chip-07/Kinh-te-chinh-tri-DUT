@@ -1,5 +1,5 @@
 // Dữ liệu ôn tập Kinh tế chính trị Mác - Lênin - Trường ĐH Bách khoa (DUT)
-// Nguồn: 190 câu bài tập của cô Nguyễn Thị Kiều Trinh + 6 đề thi mẫu cuối kỳ tại DUT
+// Nguồn: 190 câu bài tập của cô Nguyễn Thị Kiều Trinh + 7 đề thi mẫu cuối kỳ tại DUT
 
 const CHAPTERS = [
   {
@@ -1591,6 +1591,65 @@ const CHAPTERS = [
 ];
 
 const MOCK_EXAMS = [
+  {
+    "id": "exam_k1_2627_01",
+    "title": "Đề kỳ 1 2026-2027 - Đề 01",
+    "semester": "Kỳ 1 2026-2027 · Mới nhất",
+    "code": "Đề 01",
+    "durationMinutes": 15,
+    "questions": [
+      {
+        "id": "e7_q1",
+        "num": 1,
+        "question": "Tích tụ và tập trung tư bản là quá trình tăng quy mô tư bản cá biệt và quy mô tư bản xã hội.",
+        "answer": false,
+        "explanation": "Cả tích tụ và tập trung tư bản đều làm tăng quy mô tư bản cá biệt, nhưng chỉ có tích tụ tư bản mới làm tăng quy mô tư bản xã hội (do tư bản hóa giá trị thặng dư); còn tập trung tư bản chỉ là sự sáp nhập các tư bản cá biệt có sẵn nên quy mô tư bản xã hội không đổi.",
+        "showTbTable": true
+      },
+      {
+        "id": "e7_q2",
+        "num": 2,
+        "question": "Quan hệ cung cầu của một loại hàng hóa có ảnh hưởng đến cả giá trị và giá cả của hàng hóa.",
+        "answer": false,
+        "explanation": "Giá trị của hàng hóa do hao phí lao động xã hội cần thiết quyết định trong sản xuất. Quan hệ cung – cầu trên thị trường chỉ ảnh hưởng làm giá cả biến động xoay quanh giá trị, không làm thay đổi giá trị của hàng hóa."
+      },
+      {
+        "id": "e7_q3",
+        "num": 3,
+        "question": "Nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam là một nền kinh tế nhiều thành phần, do đó tất cả các thành phần kinh tế đều được xác định đóng vai trò quan trọng trong việc xây dựng một nền kinh tế độc lập, tự chủ.",
+        "answer": true,
+        "explanation": "Mỗi thành phần kinh tế đều là một bộ phận cấu thành hữu cơ, bình đẳng trước pháp luật, cùng hợp lực phát triển để xây dựng nền kinh tế độc lập, tự chủ (trong đó kinh tế nhà nước giữ vai trò chủ đạo)."
+      },
+      {
+        "id": "e7_q4",
+        "num": 4,
+        "question": "Tất cả tiền trong nền kinh tế thị trường đều vận động theo công thức là H – T – H'.",
+        "answer": false,
+        "explanation": "Trong nền kinh tế thị trường, chỉ có tiền trong lưu thông hàng hóa giản đơn mới vận động theo công thức H – T – H' (mục đích giá trị sử dụng); còn tiền với tư cách là tư bản vận động theo công thức T – H – T' (mục đích giá trị thặng dư)."
+      },
+      {
+        "id": "e7_q5",
+        "num": 5,
+        "question": "Khi độc quyền xuất hiện, trong nền kinh tế sẽ chỉ tồn tại hình thức cạnh tranh giữa các tổ chức độc quyền với nhau.",
+        "answer": false,
+        "explanation": "Khi độc quyền xuất hiện còn tồn tại cạnh tranh giữa các tổ chức độc quyền với các doanh nghiệp ngoài độc quyền, cạnh tranh giữa các tổ chức độc quyền với nhau và cạnh tranh trong nội bộ các tổ chức độc quyền."
+      },
+      {
+        "id": "e7_q6",
+        "num": 6,
+        "question": "Lao động cụ thể là một trong những nguồn gốc tạo ra giá trị sử dụng của hàng hóa.",
+        "answer": true,
+        "explanation": "Giá trị sử dụng của hàng hóa do hai nguồn gốc cấu thành là lao động cụ thể và vật chất của tự nhiên. Do đó lao động cụ thể là một trong những nguồn gốc tạo ra giá trị sử dụng của hàng hóa."
+      },
+      {
+        "id": "e7_q7",
+        "num": 7,
+        "question": "Mục đích của lưu thông hàng hóa không phải là tạo ra giá trị thặng dư.",
+        "answer": true,
+        "explanation": "Mục đích của lưu thông hàng hóa giản đơn (H – T – H') là giá trị sử dụng nhằm thỏa mãn nhu cầu tiêu dùng; còn mục đích tạo ra giá trị thặng dư là của lưu thông tư bản (T – H – T')."
+      }
+    ]
+  },
   {
     "id": "exam_he_2526_01",
     "title": "Đề kỳ hè 2025-2026 - Đề 01",
