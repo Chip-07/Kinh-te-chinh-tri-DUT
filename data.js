@@ -1284,7 +1284,7 @@ const CHAPTERS = [
         "num": 5,
         "question": "Xanh - đi - ca là dạng tổ chức độc quyền mà chỉ kiểm soát giá bán hàng mà thôi.",
         "answer": false,
-        "explanation": "Vì Xanh- đi- ca kiểm soát toàn bộ khâu lưu thông.",
+        "explanation": "Vì theo bảng, Syndicate (Xanh-đi-ca) độc quyền toàn bộ khâu lưu thông (các xí nghiệp mất độc lập về lưu thông), không chỉ kiểm soát giá bán hàng.",
         "showMonopolyTable": true
       },
       {
@@ -1293,7 +1293,7 @@ const CHAPTERS = [
         "num": 6,
         "question": "Xanh - đi - ca và Tờ - rớt giống nhau ở chỗ các thành viên trong tổ chức được tự quyết sản xuất.",
         "answer": false,
-        "explanation": "Vì chỉ có Xanh- đi- ca các thành viên trong tổ chức được tự quyết sản xuất.",
+        "explanation": "Vì theo bảng, ở Syndicate (Xanh-đi-ca) các xí nghiệp độc lập về sản xuất, còn ở Trust (Tờ-rớt) các xí nghiệp mất độc lập cả về sản xuất và lưu thông.",
         "showMonopolyTable": true
       },
       {
@@ -1301,8 +1301,8 @@ const CHAPTERS = [
         "chapter": 4,
         "num": 7,
         "question": "Các - ten và Xanh - đi - ca giống nhau ở chỗ đều độc quyền lưu thông.",
-        "answer": true,
-        "explanation": "Vì cả hai hình thức này các thành viên đều độc lập về sản xuất và chỉ tập trung liên minh, kiểm soát ở khâu lưu thông.",
+        "answer": false,
+        "explanation": "Vì theo bảng, chỉ có Syndicate (Xanh-đi-ca) mới độc quyền lưu thông (xí nghiệp mất độc lập về lưu thông); còn ở Cartel (Các-ten) các xí nghiệp vẫn độc lập/tự do về sản xuất và lưu thông (mức độ độc quyền không cao về SX và LT).",
         "showMonopolyTable": true
       },
       {
@@ -1311,7 +1311,7 @@ const CHAPTERS = [
         "num": 8,
         "question": "Tất cả các tổ chức độc quyền giống nhau ở chỗ đều kiểm soát sản xuất.",
         "answer": false,
-        "explanation": "Vì các tổ chức như Các- ten, Xanh- đi- ca chỉ liên minh kiểm soát khâu lưu thông chứ không kiểm soát sản xuất.",
+        "explanation": "Vì theo bảng, ở Cartel (Các-ten) và Syndicate (Xanh-đi-ca) các xí nghiệp vẫn độc lập về sản xuất; chỉ có Trust (Tờ-rớt) và Consortium (Công-xooc-xi-om) mới độc quyền cả sản xuất và lưu thông.",
         "showMonopolyTable": true
       },
       {
@@ -1319,8 +1319,8 @@ const CHAPTERS = [
         "chapter": 4,
         "num": 9,
         "question": "Tất cả các tổ chức độc quyền giống nhau ở chỗ đều kiểm soát lưu thông.",
-        "answer": true,
-        "explanation": "Vì mục đích của độc quyền là thống trị thị trường để thu lợi nhuận nên mọi hình thức tổ chức độc quyền đều kiểm soát khâu lưu thông.",
+        "answer": false,
+        "explanation": "Vì theo bảng, ở Cartel (Các-ten) các xí nghiệp tham gia vẫn độc lập/tự do về sản xuất và lưu thông (mức độ độc quyền không cao về SX và LT), không kiểm soát hoàn toàn lưu thông như Syndicate, Trust và Consortium.",
         "showMonopolyTable": true
       },
       {
@@ -1823,7 +1823,7 @@ const MOCK_EXAMS = [
         "num": 7,
         "question": "Trong chủ nghĩa tư bản độc quyền, các xí nghiệp khi tham gia tổ chức độc quyền Cartel và Trust có điểm giống nhau là đều độc lập về lưu thông hàng hóa.",
         "answer": false,
-        "explanation": "Cả Cartel và Trust đều không độc lập về lưu thông hàng hóa (khâu lưu thông đều do tổ chức độc quyền chi phối; ở Cartel các thành viên độc lập về sản xuất, còn ở Trust mất cả độc lập sản xuất và lưu thông).",
+        "explanation": "Vì theo bảng, ở Cartel (Các-ten) các xí nghiệp tham gia độc lập/tự do về sản xuất và lưu thông, còn ở Trust (Tờ-rớt) các xí nghiệp mất độc lập cả về sản xuất và lưu thông nên không giống nhau.",
         "showMonopolyTable": true
       }
     ]
