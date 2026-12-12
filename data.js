@@ -1457,7 +1457,7 @@ const CHAPTERS = [
         "num": 5,
         "question": "Trong nền kinh tế thị trường ở Việt Nam chỉ có một hình thức phân phối là phân phối theo lao động và hiệu quả kinh tế.",
         "answer": false,
-        "explanation": "Vì còn hình thức khác như phân phối theo vốn, nguồn lực đóng góp và phân phối thông qua hệ thống an sinh xã hội."
+        "explanation": "Vì còn hình thức khác là phân phối theo phúc lợi xã hội."
       },
       {
         "id": "c5_q6",
