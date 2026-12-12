@@ -1,5 +1,5 @@
 // Dữ liệu ôn tập Kinh tế chính trị Mác - Lênin - Trường ĐH Bách khoa (DUT)
-// Nguồn: 190 câu bài tập của cô Nguyễn Thị Kiều Trinh + 7 đề thi mẫu cuối kỳ tại DUT + 8 bài tính toán thầy Văn Công Vũ
+// Nguồn: 190 câu bài tập của cô Nguyễn Thị Kiều Trinh + 8 đề thi mẫu cuối kỳ tại DUT + 8 bài tính toán thầy Văn Công Vũ
 
 const CHAPTERS = [
   {
@@ -1653,6 +1653,69 @@ const MOCK_EXAMS = [
       "title": "Câu 2 (3 điểm) – Phần Tự luận tính toán (Đề kỳ 1 2026-2027 · Đề 01)",
       "promptHtml": "\n      <p>Trong năm 2026, một doanh nghiệp có chi phí sản xuất là <strong>300 tỷ đồng</strong>; khấu hao tư bản cố định chiếm <strong>20% chi phí sản xuất</strong>; giá trị tiền lương bằng <strong>1/6 giá trị tư bản lưu động</strong>; thời gian lao động thặng dư gấp <strong>1,5 lần</strong> thời gian lao động tất yếu; tư bản cố định có thời gian sử dụng là <strong>10 năm</strong>. Doanh nghiệp dành <strong>30% giá trị thặng dư</strong> cho quỹ tiêu dùng, phần còn lại dùng để tích lũy tư bản đầu tư cho năm 2027 (giả sử giá cả bằng giá trị, cấu tạo hữu cơ của tư bản không đổi).</p>\n      <p><strong>Yêu cầu:</strong></p>\n      <ol type=\"a\">\n        <li>Xác định tư bản bất biến, tư bản khả biến và tổng giá trị tư bản ứng trước năm 2026.</li>\n        <li>Xác định tổng giá trị sản phẩm trong năm 2026 và cấu tạo hữu cơ của tư bản.</li>\n        <li>Xác định tư bản bất biến và tư bản khả biến đầu tư năm 2027.</li>\n      </ol>\n    ",
       "solutionHtml": "\n      <p><strong>Tóm tắt (năm 2026):</strong> k = 300 tỷ; khc1 = 20% k; v = (1/6)(c2 + v); t' = 1,5t; phần m tiêu dùng = 30% m (phần m tích lũy = 70% m); c1 dùng 10 năm</p>\n      <p><strong>a/</strong></p>\n      <ul>\n        <li>khc1 = 20% · k = 20% · 300 = <strong>60 (tỷ đồng)</strong> ⇒ c1 = khc1 · 10 = 60 · 10 = <strong>600 (tỷ đồng)</strong></li>\n        <li>v = (1/6)(c2 + v) ⇒ 6v = c2 + v ⇒ c2 = 5v</li>\n        <li>k = khc1 + c2 + v = 300 ⇒ 60 + 5v + v = 300 ⇒ 6v = 240 ⇒ <strong>v = 40 (tỷ đồng)</strong>; c2 = 5 · 40 = <strong>200 (tỷ đồng)</strong></li>\n        <li><strong>Tư bản bất biến:</strong> c = c1 + c2 = 600 + 200 = <strong>800 (tỷ đồng)</strong></li>\n        <li><strong>Tổng giá trị tư bản ứng trước năm 2026:</strong> c + v = 800 + 40 = <strong>840 (tỷ đồng)</strong></li>\n      </ul>\n      <p><strong>b/</strong></p>\n      <ul>\n        <li>t' = 1,5t ⇒ m' = (t'/t) · 100% = 150% ⇒ m = v · m' = 40 · 150% = <strong>60 (tỷ đồng)</strong></li>\n        <li><strong>Tổng giá trị sản phẩm năm 2026:</strong> G = khc1 + c2 + v + m = 60 + 200 + 40 + 60 = <strong>360 (tỷ đồng)</strong></li>\n        <li><strong>Cấu tạo hữu cơ của tư bản:</strong> c/v = 800 / 40 = <strong>20/1</strong> (hay 20)</li>\n      </ul>\n      <p><strong>c/</strong></p>\n      <ul>\n        <li>Phần m dùng để tích lũy cho năm 2027 = 70% · m = 70% · 60 = <strong>42 (tỷ đồng)</strong></li>\n        <li>Ta có: Δc + Δv = 42 và Δc / Δv = 20/1 ⇒ 21 · Δv = 42 ⇒ Δv = <strong>2 (tỷ đồng)</strong>; Δc = 20 · 2 = <strong>40 (tỷ đồng)</strong></li>\n        <li><strong>c_sau (năm 2027)</strong> = c + Δc = 800 + 40 = <strong>840 (tỷ đồng)</strong></li>\n        <li><strong>v_sau (năm 2027)</strong> = v_đầu + Δv = 40 + 2 = <strong>42 (tỷ đồng)</strong></li>\n      </ul>\n    "
+    }
+  },
+  {
+    "id": "exam_k1_2627_03",
+    "title": "Đề kỳ 1 2026-2027 - Đề 03",
+    "semester": "Kỳ 1 2026-2027 · Mới nhất",
+    "code": "Đề 03",
+    "durationMinutes": 15,
+    "questions": [
+      {
+        "id": "e8_q1",
+        "num": 1,
+        "question": "Trong sản xuất tư bản chủ nghĩa, lao động sống của công nhân tạo ra cả giá trị cũ và giá trị mới của hàng hóa.",
+        "answer": false,
+        "explanation": "Bằng lao động sống (lao động trừu tượng), người công nhân chỉ tạo ra giá trị mới (v + m); còn giá trị cũ (c) là lao động quá khứ kết tinh trong tư liệu sản xuất, chỉ được lao động cụ thể bảo toàn và chuyển dịch vào sản phẩm mới."
+      },
+      {
+        "id": "e8_q2",
+        "num": 2,
+        "question": "Giá trị trao đổi không phải là thuộc tính của hàng hóa.",
+        "answer": true,
+        "explanation": "Hàng hóa có hai thuộc tính là giá trị sử dụng và giá trị. Giá trị trao đổi chỉ là hình thức biểu hiện bên ngoài của giá trị hàng hóa, không phải là thuộc tính của hàng hóa."
+      },
+      {
+        "id": "e8_q3",
+        "num": 3,
+        "question": "Thành phần kinh tế nhà nước và kinh tế tập thể của Việt Nam hiện nay được xác định là thành phần kinh tế đóng vai trò chủ đạo.",
+        "answer": false,
+        "explanation": "Trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam hiện nay, chỉ có kinh tế nhà nước giữ vai trò chủ đạo (kinh tế nhà nước cùng với kinh tế tập thể ngày càng trở thành nền tảng vững chắc của nền kinh tế quốc dân)."
+      },
+      {
+        "id": "e8_q4",
+        "num": 4,
+        "question": "Thời gian lao động thặng dư là thời gian người công nhân tạo ra một lượng giá trị mới ngang bằng với giá trị thặng dư.",
+        "answer": true,
+        "explanation": "Ngày lao động gồm thời gian lao động tất yếu (tạo ra giá trị mới ngang bằng giá trị sức lao động v) và thời gian lao động thặng dư (tạo ra lượng giá trị mới ngang bằng với giá trị thặng dư m)."
+      },
+      {
+        "id": "e8_q5",
+        "num": 5,
+        "question": "Bất kỳ sản phẩm nào do lao động tạo ra, có giá trị sử dụng thì đều là hàng hóa.",
+        "answer": false,
+        "explanation": "Sản phẩm do lao động tạo ra và có giá trị sử dụng chỉ trở thành hàng hóa khi nó được sản xuất ra để trao đổi, mua bán trên thị trường (nếu chỉ để tự cung tự cấp thì không phải là hàng hóa)."
+      },
+      {
+        "id": "e8_q6",
+        "num": 6,
+        "question": "Tổ chức độc quyền là tổ chức liên minh giữa các nhà tư bản nhằm mục đích thu được lợi nhuận.",
+        "answer": false,
+        "explanation": "Tổ chức độc quyền là sự liên minh giữa các doanh nghiệp/nhà tư bản lớn, có khả năng thâu tóm việc sản xuất và tiêu thụ một số loại hàng hóa nhằm định ra giá cả độc quyền để thu lợi nhuận độc quyền cao (không phải liên minh các nhà tư bản thông thường chỉ nhằm thu lợi nhuận)."
+      },
+      {
+        "id": "e8_q7",
+        "num": 7,
+        "question": "Khi thời gian chu chuyển của tư bản tăng thì tổng giá trị thặng dư thu được trong một năm sẽ giảm.",
+        "answer": true,
+        "explanation": "Thời gian chu chuyển tỷ lệ nghịch với tốc độ chu chuyển (n = CH / ch). Khi thời gian chu chuyển tăng thì tốc độ chu chuyển giảm (số vòng quay trong năm ít đi), làm tổng khối lượng giá trị thặng dư thu được trong năm giảm."
+      }
+    ],
+    "calcEssay": {
+      "title": "Câu 2 (3 điểm) – Phần Tự luận tính toán (Đề kỳ 1 2026-2027 · Đề 03)",
+      "promptHtml": "\n          <p>Trong năm 2025, chi phí sản xuất của một doanh nghiệp là <strong>500 tỷ đồng</strong>; khấu hao tư bản cố định chiếm <strong>20% chi phí sản xuất</strong>; giá trị tiền lương bằng <strong>1/8 giá trị tư bản lưu động</strong>; thời gian lao động thặng dư gấp <strong>1,2 lần</strong> thời gian lao động tất yếu; tư bản cố định có thời gian sử dụng là <strong>10 năm</strong>. Doanh nghiệp dành <strong>4 tỷ đồng</strong> giá trị thặng dư cho tiêu dùng, phần còn lại dùng để tích lũy tư bản đầu tư cho năm sau (giả sử giá cả bằng giá trị, cấu tạo hữu cơ của tư bản không đổi).</p>\n          <p><strong>Yêu cầu:</strong></p>\n          <ol>\n            <li>Xác định tổng giá trị tư bản đầu tư của doanh nghiệp và cấu tạo hữu cơ của tư bản.</li>\n            <li>Xác định tổng giá trị hàng hóa sản xuất ra trong năm 2025 và tỷ suất lợi nhuận của doanh nghiệp.</li>\n            <li>Xác định tư bản bất biến và tư bản khả biến đầu tư cho năm sau.</li>\n          </ol>\n        ",
+      "solutionHtml": "\n          <p><strong>Tóm tắt (năm 2025):</strong> k = 500 tỷ; khc1 = 20% k; v = (1/8)(c2 + v); t'/t = 1,2; c1 dùng 10 năm; phần m tiêu dùng = 4 tỷ</p>\n          <p><strong>1/</strong></p>\n          <ul>\n            <li>khc1 = 20% · k = 20% · 500 = <strong>100 (tỷ đồng)</strong> ⇒ c1 = khc1 · 10 = 100 · 10 = <strong>1.000 (tỷ đồng)</strong></li>\n            <li>v = (1/8)(c2 + v) ⇒ 8v = c2 + v ⇒ c2 = 7v</li>\n            <li>k = khc1 + c2 + v = 500 ⇒ 100 + 7v + v = 500 ⇒ 8v = 400 ⇒ <strong>v = 50 (tỷ đồng)</strong>; c2 = 7 · 50 = <strong>350 (tỷ đồng)</strong></li>\n            <li>c = c1 + c2 = 1.000 + 350 = <strong>1.350 (tỷ đồng)</strong></li>\n            <li><strong>Tổng giá trị tư bản đầu tư:</strong> c + v = 1.350 + 50 = <strong>1.400 (tỷ đồng)</strong></li>\n            <li><strong>Cấu tạo hữu cơ:</strong> c/v = 1.350 / 50 = <strong>27/1</strong> (hay 27)</li>\n          </ul>\n          <p><strong>2/</strong></p>\n          <ul>\n            <li>t'/t = 1,2 ⇒ m' = (t'/t) · 100% = 120% ⇒ m = v · m' = 50 · 120% = <strong>60 (tỷ đồng)</strong></li>\n            <li><strong>Tổng giá trị hàng hóa năm 2025:</strong> G = khc1 + c2 + v + m = 100 + 350 + 50 + 60 = <strong>560 (tỷ đồng)</strong></li>\n            <li><strong>Tỷ suất lợi nhuận:</strong> p' = [m / (c + v)] · 100% = (60 / 1.400) · 100% ≈ <strong>4,29%</strong></li>\n          </ul>\n          <p><strong>3/</strong></p>\n          <ul>\n            <li>Phần m dùng để tích lũy = 60 − 4 = <strong>56 (tỷ đồng)</strong></li>\n            <li>Ta có: Δc + Δv = 56 và Δc / Δv = 27/1 ⇒ 28 · Δv = 56 ⇒ Δv = <strong>2 (tỷ đồng)</strong>; Δc = 27 · 2 = <strong>54 (tỷ đồng)</strong></li>\n            <li><strong>c_sau</strong> = c + Δc = 1.350 + 54 = <strong>1.404 (tỷ đồng)</strong></li>\n            <li><strong>v_sau</strong> = v_đầu + Δv = 50 + 2 = <strong>52 (tỷ đồng)</strong></li>\n          </ul>\n        "
     }
   },
   {
