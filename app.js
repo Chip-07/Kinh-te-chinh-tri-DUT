@@ -1,6 +1,7 @@
 (() => {
   const STORAGE_PROGRESS_KEY = 'ktct_dut_progress_v1';
   const STORAGE_EXAM_KEY = 'ktct_dut_exam_scores_v1';
+  const STORAGE_EXAM_HISTORY_KEY = 'ktct_dut_exam_history_v1';
   const STORAGE_THEME_KEY = 'ktct_dut_theme_v1';
 
   // Flattened list of all 190 chapter questions
@@ -144,6 +145,7 @@
   // State
   let progressMap = loadJSON(STORAGE_PROGRESS_KEY, {}); // { [qId]: { chosen: boolean, correct: boolean } }
   let examBestScores = loadJSON(STORAGE_EXAM_KEY, {});  // { [examId]: { bestCorrect: number, total: number } }
+  let examHistoryMap = loadJSON(STORAGE_EXAM_HISTORY_KEY, {}); // { [examId]: Array<Attempt> }
 
   let currentMode = 'practice'; // 'practice' | 'exam'
   let practiceSession = {
@@ -460,24 +462,29 @@
 
     MOCK_EXAMS.forEach((exam) => {
       const best = examBestScores[exam.id];
+      const history = examHistoryMap[exam.id] || [];
       const bestScore10 = best ? Math.max(3, Math.min(10, 3 + best.bestCorrect)) : 0;
       const bestText = best
-        ? `Điểm cao nhất: ${bestScore10}/10đ (Đúng ${best.bestCorrect}/${best.total} câu Đ/S + 3đ tự luận)`
+        ? `Điểm cao nhất: ${bestScore10}/10đ`
         : 'Chưa làm lần nào';
 
       const card = document.createElement('div');
       card.className = 'exam-card';
-      const essayTag = exam.calcEssay ? ' + Tự luận 3đ' : '';
+      const actionsHtml = history.length > 0
+        ? `
+          <div class="exam-card-actions">
+            <button class="btn btn-primary" data-exam-id="${exam.id}">↺ Thi lại</button>
+            <button class="btn btn-outline" data-history-id="${exam.id}">📋 Xem lịch sử thi</button>
+          </div>
+        `
+        : `<button class="btn btn-primary btn-block" data-exam-id="${exam.id}">Bắt đầu thi thử</button>`;
+
       card.innerHTML = `
         <div>
-          <div class="exam-top">
-            <span class="pill pill-blue">${exam.semester}</span>
-            <span class="exam-badge">${exam.questions.length} câu Đ/S${essayTag} · ${exam.durationMinutes} phút</span>
-          </div>
-          <h4 style="margin-top: 10px;">${exam.title}</h4>
-          <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">${bestText}</p>
+          <h4>${exam.title}</h4>
+          <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 6px;">${bestText}</p>
         </div>
-        <button class="btn btn-primary btn-block" data-exam-id="${exam.id}">Bắt đầu thi thử</button>
+        ${actionsHtml}
       `;
       grid.appendChild(card);
     });
@@ -486,6 +493,13 @@
       btn.addEventListener('click', () => {
         const exam = MOCK_EXAMS.find((e) => e.id === btn.dataset.examId);
         if (exam) startExam(exam);
+      });
+    });
+
+    grid.querySelectorAll('button[data-history-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const exam = MOCK_EXAMS.find((e) => e.id === btn.dataset.historyId);
+        if (exam) openExamHistory(exam);
       });
     });
   }
@@ -506,12 +520,14 @@
     };
 
     $('examTitle').textContent = exam.title;
+    $('examEssayCard').classList.remove('hidden');
     if (exam.calcEssay) {
-      $('examEssayCard').classList.remove('hidden');
       $('examEssayTitle').textContent = exam.calcEssay.title;
       $('examEssayPrompt').innerHTML = exam.calcEssay.promptHtml;
     } else {
-      $('examEssayCard').classList.add('hidden');
+      $('examEssayTitle').textContent = 'Phần Tự luận tính toán (3 điểm)';
+      $('examEssayPrompt').innerHTML =
+        '<p style="color: var(--text-muted);">Đề thi này chưa có dữ liệu câu tự luận tính toán. Khi nộp bài, hệ thống vẫn mặc định cộng sẵn 3 điểm phần tự luận.</p>';
     }
 
     showView('examQuiz');
@@ -602,39 +618,46 @@
     });
   }
 
-  function submitExam(force = false) {
-    const { exam, questions, answers, totalSeconds, secondsLeft } = examSession;
-    const unanswered = questions.length - Object.keys(answers).length;
-
-    if (!force && unanswered > 0) {
-      if (!confirm(`Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn vẫn muốn nộp bài chứ?`)) {
-        return;
-      }
+  function formatAttemptTime(ts) {
+    try {
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mo = String(d.getMonth() + 1).padStart(2, '0');
+      return `${hh}:${mi} · ${dd}/${mo}`;
+    } catch {
+      return '';
     }
+  }
 
-    stopExamTimer();
-
-    let correctCount = 0;
-    questions.forEach((q) => {
-      if (answers[q.id] === q.answer) correctCount += 1;
-    });
-
-    const total = questions.length;
-    const wrongCount = total - correctCount;
-    const score10 = total === 7
-      ? Math.max(3, Math.min(10, 10 - wrongCount)).toFixed(1)
-      : ((correctCount / total) * 10).toFixed(1);
-    const usedSec = Math.max(0, totalSeconds - secondsLeft);
+  function renderExamResult(exam, attempt, historyList = [], activeIndex = 0) {
+    examSession.exam = exam;
+    const questions = exam.questions;
+    const { answers, correctCount, wrongCount, total, score10, usedSec } = attempt;
     const usedMin = String(Math.floor(usedSec / 60)).padStart(2, '0');
     const usedS = String(usedSec % 60).padStart(2, '0');
 
-    // Save best score if official mock exam
-    if (!exam.isRandom) {
-      const prev = examBestScores[exam.id];
-      if (!prev || correctCount > prev.bestCorrect) {
-        examBestScores[exam.id] = { bestCorrect: correctCount, total };
-        saveJSON(STORAGE_EXAM_KEY, examBestScores);
-      }
+    // History selector bar (shown when viewing history or when multiple attempts exist)
+    const historyBar = $('examHistoryBar');
+    if (historyList.length > 0) {
+      historyBar.classList.remove('hidden');
+      $('historyCountLabel').textContent = `${historyList.length} lần thi đã lưu`;
+      const listEl = $('examHistoryList');
+      listEl.innerHTML = '';
+      historyList.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'history-pill' + (idx === activeIndex ? ' active' : '');
+        const attemptNum = historyList.length - idx;
+        btn.innerHTML = `<strong>Lần ${attemptNum}</strong> · ${item.score10}/10đ <small>(${formatAttemptTime(item.timestamp)})</small>`;
+        btn.addEventListener('click', () => {
+          renderExamResult(exam, item, historyList, idx);
+        });
+        listEl.appendChild(btn);
+      });
+    } else {
+      historyBar.classList.add('hidden');
     }
 
     $('resultScore10').textContent = score10;
@@ -699,6 +722,66 @@
     });
 
     showView('examResult');
+  }
+
+  function openExamHistory(exam) {
+    const history = examHistoryMap[exam.id] || [];
+    if (history.length === 0) {
+      startExam(exam);
+      return;
+    }
+    renderExamResult(exam, history[0], history, 0);
+  }
+
+  function submitExam(force = false) {
+    const { exam, questions, answers, totalSeconds, secondsLeft } = examSession;
+    const unanswered = questions.length - Object.keys(answers).length;
+
+    if (!force && unanswered > 0) {
+      if (!confirm(`Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn vẫn muốn nộp bài chứ?`)) {
+        return;
+      }
+    }
+
+    stopExamTimer();
+
+    let correctCount = 0;
+    questions.forEach((q) => {
+      if (answers[q.id] === q.answer) correctCount += 1;
+    });
+
+    const total = questions.length;
+    const wrongCount = total - correctCount;
+    const score10 = total === 7
+      ? Math.max(3, Math.min(10, 10 - wrongCount)).toFixed(1)
+      : ((correctCount / total) * 10).toFixed(1);
+    const usedSec = Math.max(0, totalSeconds - secondsLeft);
+
+    const attempt = {
+      timestamp: Date.now(),
+      score10,
+      correctCount,
+      wrongCount,
+      total,
+      usedSec,
+      answers: { ...answers }
+    };
+
+    let historyList = [];
+    // Save best score & attempt history if official mock exam
+    if (!exam.isRandom) {
+      const prev = examBestScores[exam.id];
+      if (!prev || correctCount > prev.bestCorrect) {
+        examBestScores[exam.id] = { bestCorrect: correctCount, total };
+        saveJSON(STORAGE_EXAM_KEY, examBestScores);
+      }
+      const existing = examHistoryMap[exam.id] || [];
+      historyList = [attempt, ...existing].slice(0, 20);
+      examHistoryMap[exam.id] = historyList;
+      saveJSON(STORAGE_EXAM_HISTORY_KEY, examHistoryMap);
+    }
+
+    renderExamResult(exam, attempt, historyList, 0);
   }
 
   // ==================== CALCULATION ESSAY PROBLEMS ====================

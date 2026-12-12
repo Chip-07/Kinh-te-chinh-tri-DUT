@@ -1479,6 +1479,78 @@ body {
   }
 }
 
+/* Exam Card 2-Button Actions & History Bar */
+.exam-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.exam-card-actions .btn {
+  padding: 9px 10px;
+  font-size: 13.5px;
+}
+
+.history-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.history-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.history-bar-head h4 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.history-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.history-pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.history-pill:hover {
+  border-color: var(--primary);
+}
+
+.history-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.history-pill.active small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.history-pill small {
+  color: var(--text-muted);
+}
+
+
 
 
 
